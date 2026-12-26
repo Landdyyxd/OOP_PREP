@@ -27,7 +27,7 @@
  <div class="eyebrow">Твоя база вопросов</div>
  <h2>Разберись в C++<br>до автоматизма.</h2>
  <p>Вопросы по наследованию, виртуальным функциям, friend, static, шаблонам и перегрузке операторов. Сначала подумай — потом открывай разбор. В разделе «ИИ» — дополнительные авторские тренировочные вопросы по тем же темам.</p>
- <div class="stats"><div class="stat"><strong id="totalStat">124</strong><span>вопросов в базе</span></div><div class="stat"><strong>8</strong><span>тематических блоков</span></div><div class="stat"><strong>2026</strong><span>основной вариант</span></div></div>
+ <div class="stats"><div class="stat"><strong id="totalStat">184</strong><span>вопросов в базе</span></div><div class="stat"><strong>8</strong><span>тематических блоков</span></div><div class="stat"><strong>2026</strong><span>основной вариант</span></div></div>
 </section>
 <section class="admin-tools hidden" id="adminPanel">
  <h3>Панель администратора</h3><p>Добавление заданий в текущую базу. Можно прикрепить фотографию условия.</p>
@@ -3340,7 +3340,427 @@ int main() {
 {"topic": "2025 · Наследование полей", "title": "Напишите B::print(), чтобы вывести оба одноимённых поля a — из A и из B.", "code": "class A {\nprotected: int a;\npublic: A(int x):a(x){}\n};\nclass B: public A {\n    int a;\npublic:\n    B(int x,int y):A(x),a(y){}\n    // print()\n};", "options": [], "answer": "<pre class=\"code answer-code\">void print() {\n    cout << A::a << \" \" << a << endl;\n}</pre>A::a обозначает унаследованное поле базового класса, а просто a — поле класса B."},
 {"topic": "2025 · Наследование полей", "title": "Чему равны поля объекта b после выполнения кода?", "code": "class A {\n    int n, m;\npublic:\n    A(int x,int y):n(x),m(y){}\n};\nclass B: public A {\n    int n;\npublic:\n    B(int x,int y):A(x,y),n(y){}\n};\nint main(){ B b(0,1); }", "options": [], "answer": "<b>A::n = 0, A::m = 1, B::n = 1</b>. В B объявлено собственное поле n, которое не заменяет поле A::n, а скрывает его по обычному имени."},
 {"topic": "2025 · Виртуальные функции", "title": "Что выведет программа?", "code": "class Parent {\nprotected: int x;\npublic:\n    Parent(int a=10):x(a){}\n    virtual void print(){ cout<<\"Попытка № \"<<x; }\n};\nclass Child: public Parent {\npublic:\n    Child(int a):Parent(a){}\n    void print() override { cout<<\"Попытка № \"<<x; }\n};\nint main(){ Parent* p=new Child(5); p->print(); delete p; }", "options": [], "answer": "<b>Попытка № 5</b>. print() виртуальный, поэтому вызывается Child::print(). В реальном коде у Parent должен быть виртуальный деструктор, если удаляем производный объект через Parent*."},
-{"topic": "2025 · Классы и static", "title": "Опишите класс AgeMaximum: name, age и статическое поле максимального возраста среди созданных объектов. Добавьте конструктор, геттеры и сеттеры.", "code": "", "options": [], "answer": "<pre class=\"code answer-code\">class AgeMaximum {\n    string name;\n    int age;\n    static int maxAge;\npublic:\n    AgeMaximum(string n, int a):name(n),age(a) {\n        if (age > maxAge) maxAge = age;\n    }\n    string getName() const { return name; }\n    int getAge() const { return age; }\n    void setName(string n) { name = n; }\n    void setAge(int a) {\n        age = a;\n        if (age > maxAge) maxAge = age;\n    }\n    static int getMaxAge() { return maxAge; }\n};\nint AgeMaximum::maxAge = 0;</pre>Это хранит максимум среди текущих/когда-либо обновлённых значений, но не пересчитывает максимум вниз, если самый старший объект уменьшил возраст или был удалён. Для точного максимума среди живых объектов нужна дополнительная структура учёта."}
+{"topic": "2025 · Классы и static", "title": "Опишите класс AgeMaximum: name, age и статическое поле максимального возраста среди созданных объектов. Добавьте конструктор, геттеры и сеттеры.", "code": "", "options": [], "answer": "<pre class=\"code answer-code\">class AgeMaximum {\n    string name;\n    int age;\n    static int maxAge;\npublic:\n    AgeMaximum(string n, int a):name(n),age(a) {\n        if (age > maxAge) maxAge = age;\n    }\n    string getName() const { return name; }\n    int getAge() const { return age; }\n    void setName(string n) { name = n; }\n    void setAge(int a) {\n        age = a;\n        if (age > maxAge) maxAge = age;\n    }\n    static int getMaxAge() { return maxAge; }\n};\nint AgeMaximum::maxAge = 0;</pre>Это хранит максимум среди текущих/когда-либо обновлённых значений, но не пересчитывает максимум вниз, если самый старший объект уменьшил возраст или был удалён. Для точного максимума среди живых объектов нужна дополнительная структура учёта."},
+{
+  "topic": "2025 · Конструкторы и наследование",
+  "title": "Какие поля получат obj(2, 3) и objB(5), если B не указывает конструктор A?",
+  "code": "include <iostream>\nusing namespace std;\nclass A\n{\n    int a,b;\npublic:\n    A(int _a = 10, int _b = 20) : a(_a), b(_b) {}\n};\nclass B: public A\n{\n    int c;\npublic:\n    B(int _c) : c(_c) {}\n};\nint main()\n{\n    A obj(2, 3);\n    B objB(5);\n    return 0;\n}",
+  "options": [],
+  "answer": "<b>obj: a = 2, b = 3. objB: A::a = 10, A::b = 20, c = 5<\/b>. Для базовой части objB не указан инициализатор. Подходит A(), поскольку оба параметра A имеют значения по умолчанию."
+},
+{
+  "topic": "2025 · Виртуальные функции",
+  "title": "Что выведет objA->print(), если print и f виртуальные, а B::print вызывает A::print()?",
+  "code": "#include <iostream>\nusing namespace std;\nclass A\n{\nprotected:\n    int a;\npublic:\n    A(int _a) : a(_a) {}\n    A() : a(15) {}\n    virtual int f() { return a * 10; }\n    virtual void print(){ cout << f() << ' '; }\n};\nclass B : public A\n{\n    int b;\npublic:\n    B(int _b) : b(_b) {}\n    B(int _a, int _b) : A(_a), b(_b) {}\n    int f() { return a + b; }\n    void print() { A::print(); cout << ' ' << f() << ' '; }\n};\nint main()\n{\n    A *objA = new B(10, 20);\n    objA->print();\n    return 0;\n}",
+  "options": [],
+  "answer": "<b>30  30<\/b>. Вызов через указатель попадает в B::print(). Вызванный явно A::print() внутри всё равно вызывает виртуальную B::f(), которая возвращает 10 + 20. Затем B::print() ещё раз вызывает B::f(). Между числами два пробела."
+},
+{
+  "topic": "2025 · Виртуальные функции",
+  "title": "Что выведет программа, если f невиртуальный, print виртуальный, а B явно вызывает A(_b)?",
+  "code": "#include <iostream>\nusing namespace std;\nclass A\n{\n    protected:int a;\npublic:\n    A(int _a = 0) :a(_a)\n    {}\n    void f()\n    {\n        a += 10;\n    }\n    virtual void print()\n    {\n        cout << a << ' ';\n    }\n};\nclass B :public A\n{\n    int b;\npublic:\n    B(int _b = 0) : A(_b), b(_b) {}\n    void f() { b += 100; }\n    void print()\n    {\n        cout << a << ' ' << b << ' ';\n    }\n};\nvoid main()\n{\n    A* objA = new A(5);\n    A* objB = new B(20);\n    objA->f();\n    objB->f();\n    objA->print();\n    objB->print();\n}",
+  "options": [],
+  "answer": "<b>15 30 20<\/b>. Оба вызова f() через A* выполняют A::f(). В объектах получаются a = 15 и a = 30. Для B виртуальный print() выводит и b = 20, которое не изменялось. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Классы",
+  "title": "Опишите Numbers с закрытыми double-полями a, b, c, методом setValues() и выводом в формате <a, b, c>.",
+  "code": "",
+  "options": [],
+  "answer": "<b>Запишите значения через setValues и выведите их методом print<\/b>. Поля доступны методам самого класса. Одноимённые параметры отделяются от полей с помощью this-&gt;. В примере print вызывается после setValues.<pre class=\"code answer-code\"><code>#include &lt;iostream&gt;\n\n\nclass Numbers {\n    double a, b, c;\npublic:\n    void setValues(double a, double b, double c) {\n        this-&gt;a = a;\n        this-&gt;b = b;\n        this-&gt;c = c;\n    }\n    void print() {\n        std::cout &lt;&lt; &quot;&lt;&quot; &lt;&lt; a &lt;&lt; &quot;, &quot; &lt;&lt; b &lt;&lt; &quot;, &quot; &lt;&lt; c &lt;&lt; &quot;&gt;&quot;;\n    }\n};<\/code><\/pre>"
+},
+{
+  "topic": "2025 · Статическое связывание",
+  "title": "Что выведут невиртуальные f и print через A*, если B не передаёт аргумент базовому конструктору?",
+  "code": "class A {\nprotected:\n    int a;\npublic:\n    A(int _a = 0) : a(_a) {}\n    void f() { a += 10; }\n    void print() { cout << a << ' '; }\n};\nclass B : public A {\n    int b;\npublic:\n    B(int _b = 0) : b(_b) {}\n    void f() { b += 100; }\n    void print() {\n        cout << b << \"\";\n    }\n};\nvoid main() {\n    A* objA = new A(5);\n    A* objB = new B(20);\n    objA->f();\n    objB->f();\n    objA->print();\n    objB->print();\n}",
+  "options": [],
+  "answer": "<b>15 10<\/b>. У отдельного A значение a начинается с 5, у базового подобъекта внутри B — с 0. Оба вызова f и print через A* выбираются по типу указателя и идут в A. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Статическое связывание",
+  "title": "Изменит ли B::f поля, если обе функции вызываются через A*? Что выведет программа?",
+  "code": "class A {\nprotected:\n    int a;\npublic:\n    A(int _a = 0) : a(_a) {}\n    void f() { a += 10; }\n    void print() { cout << a << \" \"; }\n};\nclass B : public A {\nprivate:\n    int b;\npublic:\n    B(int _b = 0) :A(_b), b(_b) {}\n    void f() { a = 50; b = -50; }\n    void print() { cout << a << \" \" << b << \" \"; }\n};\nvoid main() {\n    A* objA = new A(5);\n    A* objB = new B(20);\n    objA->f();\n    objB->f();\n    objA->print();\n    objB->print();\n}",
+  "options": [],
+  "answer": "<b>15 30<\/b>. Невиртуальные вызовы выбираются по A*. Базовая часть B начинается с a = 20, поскольку B вызывает A(_b). A::f добавляет 10, а B::f не вызывается. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Виртуальные функции",
+  "title": "Что выведет виртуальный print после невиртуального f, если B не инициализирует базовую часть явно?",
+  "code": "class A\n{\nprotected:\n    int a;\npublic:\n    A(int _a=0): a(_a){}\n    void f() {\n        a += 10;\n    }\n    virtual void print() {\n        cout << a << ' ';\n    }\n};\nclass B :public A\n{\n    int b;\npublic:\n    B(int _b=0):b(_b){}\n    void f() {\n        b += 100;\n    }\n    virtual void print() {\n        cout << a << ' '<<b << ' ';\n    }\n};\nint main()\n{\n    A* objA = new A(5);\n    A* objB = new B(20);\n    objA->f();\n    objB->f();\n    objA->print();\n    objB->print();\n}",
+  "options": [],
+  "answer": "<b>15 10 20<\/b>. Для B конструктор A получает 0 по умолчанию, затем A::f меняет a на 10. Виртуальный B::print печатает a = 10 и b = 20."
+},
+{
+  "topic": "2025 · Конструкторы и деструкторы",
+  "title": "В каком порядке выводятся сообщения для отдельного BaseClass и объекта DerivedClass?",
+  "code": "#include <iostream>\nusing namespace std;\nclass BaseClass\n{\npublic:\n    BaseClass()\n    {\n        cout << \"Работа конструктора базового класса\\n\";\n    }\n    ~BaseClass()\n    {\n        cout << \"Работа деструктора базового класса \\n\";\n    }\n};\nclass DerivedClass : public BaseClass\n{\npublic:\n    DerivedClass()\n    {\n        cout << \"Работа конструктора производного класса\\n\";\n    }\n    ~DerivedClass()\n    {\n        cout << \"Работа деструктора производного класса\\n\";\n    }\n};\nvoid main()\n{\n    setlocale(LC_ALL, \"rus\");\n    cout << \"Создание объекта базового класса:\\n\";\n    BaseClass objBase;\n    cout << \"Создание объекта производного классa:\\n\";\n    DerivedClass objDerived;\n}",
+  "options": [],
+  "answer": "<b>Создание базы → конструктор базы → создание производного → конструктор базы → конструктор производного → деструктор производного → деструктор базы → деструктор отдельной базы<\/b>. При создании DerivedClass сначала конструируется его базовый подобъект. Локальные объекты разрушаются в обратном порядке. У производного сначала выполняется его деструктор, затем базовый. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Перегрузка операторов",
+  "title": "Перегрузите << для Point, чтобы два объекта печатались как Point(3, 4.7, 5) Point(9, 10.5, 11).",
+  "code": "class Point\n{\nprivate:\n    double _x, _y, _z;\npublic:\n    Point(double x = 0.0, double y = 0.0, double z = 0.0) :_x(x), _y(y), _z(z) {};\n};\n\nint main()\n{\n    Point point1(3.0, 4.7, 5.0);\n    Point point2(9.0, 10.5, 11.0);\n    cout << point1 << \" \" << point2 << '\\n';\n    system(\"pause\");\n    return 0;\n}",
+  "options": [],
+  "answer": "<b>Добавьте дружественный operator&lt;&lt; в класс Point<\/b>. Первый параметр — поток, второй — точка по константной ссылке. Возвращаем ссылку на тот же поток для цепочки вывода.<pre class=\"code answer-code\"><code>friend std::ostream&amp; operator&lt;&lt;(std::ostream&amp; out, const Point&amp; point) {\n    return out &lt;&lt; &quot;Point(&quot; &lt;&lt; point._x &lt;&lt; &quot;, &quot; &lt;&lt; point._y &lt;&lt; &quot;, &quot; &lt;&lt; point._z &lt;&lt; &#x27;)&#x27;;\n}<\/code><\/pre>"
+},
+{
+  "topic": "2025 · Статическое связывание",
+  "title": "Что напечатают objA->show() и objB.show(), если оба show невиртуальные?",
+  "code": "class A\n{\nprotected:\n    int a;\npublic:\n    A(int _a = 0) : a(_a){}\n    void show() {cout << a << \" \"; }\n};\nclass B : public A\n{\n    int b;\npublic:\n    B(int _a, int _b) : A(_a), b(_b) {}\n    void show() {cout << a << \" \" << b << \" \";}\n};\nvoid main()\n{\n    B objB(2,3);\n    A* objA = &objB;\n    objA->show();\n    objB.show();\n}",
+  "options": [],
+  "answer": "<b>2 2 3<\/b>. Через A* вызывается A::show(), который выводит a = 2. Прямой вызов у B выбирает B::show(), который выводит a = 2 и b = 3. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Указатели",
+  "title": "Что выводит cout << \"a=\" << a, если a — int*, указывающий на выделенное число 3?",
+  "code": "class A\n{\n    int* a;\npublic:\n    A(int _a) { a = new int; *a = _a;}\n    void show() {cout << \"a=\" << a;}\n};\nvoid main()\n{\n    A obj(3);\n    obj.show();\n}",
+  "options": [],
+  "answer": "<b>a= и представление адреса<\/b>. В поток передаётся указатель int*. Конкретный адрес и его текстовый формат не фиксированы. Для вывода числа 3 нужно передать *a. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Статическое связывание",
+  "title": "Что выведут прямые вызовы f и print у A и B, если B не передаёт аргумент конструктору A?",
+  "code": "class A\n{\nprotected:\n    int a;\npublic:\n    A(int _a = 0) :a(_a) {}\n    void f() { a += 10; }\n    void print() { cout << a << ' '; }\n};\nclass B : public A\n{\n    int b;\npublic:\n    B(int _b = 0) :b(_b) {}\n    void f() { b += 100; }\n    void print() { cout << a << ' '<<b<<' '; }\n};\nint main()\n{\n    A objA(5);\n    B objB(20);\n    objA.f();\n    objB.f();\n    objA.print();\n    objB.print();\n}",
+  "options": [],
+  "answer": "<b>15 0 120<\/b>. У A вызов f меняет a с 5 на 15. У B выполняется B::f и меняется только b: 20 + 100 = 120. Поле a его базового подобъекта остаётся равным 0."
+},
+{
+  "topic": "2025 · Конструкторы",
+  "title": "Напишите конструктор Values со списком инициализации и значениями 3, 4.5 и 'd' по умолчанию.",
+  "code": "class Values {\n    int _value1;\n    double _value2;\n    char _value3;\npublic:\n    // Конструктор\n};",
+  "options": [],
+  "answer": "<b>Укажите аргументы по умолчанию и инициализируйте каждое поле<\/b>. Инициализация происходит до тела конструктора. Благодаря значениям по умолчанию можно передать от нуля до трёх аргументов.<pre class=\"code answer-code\"><code>Values(int value1 = 3, double value2 = 4.5, char value3 = &#x27;d&#x27;)\n    : _value1(value1), _value2(value2), _value3(value3) {}<\/code><\/pre>"
+},
+{
+  "topic": "2025 · Статическое связывание",
+  "title": "Что выведет show через A*, указывающий на A, и через B*, указывающий на B?",
+  "code": "class A\n{\nprotected:\n    int a;\npublic:\n    A(int _a = 0) : a(_a) {};\n    void show() { cout << a << \" \"; };\n};\nclass B :public A\n{\n    int b;\npublic:\n    B(int _a, int _b) : A(_a), b(_b) {};\n    void show() { cout << a << \" \" << b << \" \"; }\n};\nvoid main()\n{\n    B* objB = new B(2, 3);\n    A* objA = new A(10);\n    objA->show();\n    objB->show();\n}",
+  "options": [],
+  "answer": "<b>10 2 3<\/b>. По A* вызывается A::show() и печатается 10. По B* выполняется B::show(), который печатает унаследованное поле a = 2 и своё b = 3. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Конструкторы",
+  "title": "Что выведет show, если конструктор A(3) инициализирует целочисленное поле a?",
+  "code": "class A\n{\n    int a;\npublic:\n    A(int _a) : a(_a) {};\n    void show() { cout << \"a=\" << a; }\n};\nvoid main()\n{\n    A obj(3);\n    obj.show();\n}",
+  "options": [],
+  "answer": "<b>a=3<\/b>. Поле a имеет тип int. В список инициализации передаётся значение 3, поэтому поток печатает его после подписи. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Абстрактные классы",
+  "title": "Можно ли создать B(3, 4, 5), если у A есть чисто виртуальный show, а B его переопределяет?",
+  "code": "class A\n{\n    int a, b;\npublic:\n    A(int _a=10,int _b=20):a(_a),b(_b){}\n    virtual void show() = 0;\n};\nclass B :public A\n{\n    public:int c;\n    B(int _a, int _b, int _c) :A(_a,_b), c(_c) {}\n    void show() { cout << c << \" \"; }\n};\nint main()\n{\n    B objB(3, 4, 5);\n}",
+  "options": [],
+  "answer": "<b>Да. A::a = 3, A::b = 4, B::c = 5<\/b>. Непосредственно A создать нельзя, однако базовый подобъект A может быть частью конкретного B. Конструктор B вызывает A(3, 4), затем инициализирует c значением 5."
+},
+{
+  "topic": "2025 · Конструкторы",
+  "title": "Опишите три конструктора Friend: имя; имя и возраст; имя, возраст и пол.",
+  "code": "class Friend {\n    std::string name;\n    int age;\n    char sex;\npublic:\n    // Три конструктора\n};",
+  "options": [],
+  "answer": "<b>Инициализируйте все поля, в том числе те, которые не передали<\/b>. Условие не задаёт значения для отсутствующих аргументов. Здесь 0 используется для неизвестного возраста, а &#x27;?&#x27; — для неизвестного пола.<pre class=\"code answer-code\"><code>explicit Friend(const std::string&amp; n) : Friend(n, 0, &#x27;?&#x27;) {}\nFriend(const std::string&amp; n, int a) : Friend(n, a, &#x27;?&#x27;) {}\nFriend(const std::string&amp; n, int a, char s) : name(n), age(a), sex(s) {}<\/code><\/pre>"
+},
+{
+  "topic": "2025 · Уровни доступа",
+  "title": "Какие функции могут получить доступ к защищённым полям класса?",
+  "code": "",
+  "options": [],
+  "answer": "<b>Методы класса, его друзья, а также методы и друзья производных классов в пределах правил protected<\/b>. Например, метод Derived может обращаться к Base::x через объект Derived, но обычно не через произвольный объект Base. Обычная внешняя функция доступа не получает."
+},
+{
+  "topic": "2025 · Статическое связывание",
+  "title": "Что выведут objA.print() и objB.print(), если A::print вызывает невиртуальный f()?",
+  "code": "class A\n{\nprotected:\n    int a;\npublic:\n    A(int _a) : a(_a)\n    {}\n    A() : a(15) {}\n    int f()\n    {\n        return a * 10;\n    }\n    void print()\n    {\n        cout << f() << ' ';\n    }\n};\nclass B : public A\n{\n    int b;\npublic:\n    B(int _b ) : b(_b) {}\n    B(int _a, int _b) :A(_a), b(_b) {}\n    int f()\n    {\n        return a + b;\n    }\n    void print()\n    {\n        A::print();\n        cout << ' ' << f() << ' ';\n    }\n};\nvoid main()\n{\n    A objA(10);\n    B objB(20);\n    objA.print();\n    objB.print();\n}",
+  "options": [],
+  "answer": "<b>100 150  35<\/b>. У objA f() возвращает 10 × 10. Внутри A::print для objB невиртуальный вызов A::f даёт 15 × 10, а B::f, вызванный прямо из B::print, даёт 15 + 20. Перед 35 два пробела. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Указатели",
+  "title": "Скомпилируется ли A(int _a) : a(_a), если поле a имеет тип int* и вызывается A(3)?",
+  "code": "class A\n{\n    int* a;\npublic:\n    A(int _a) : a(_a) {};\n    void show() { cout << \"a=\" << a; };\n};\nvoid main()\n{\n    A obj(3);\n    obj.show();\n}",
+  "options": [],
+  "answer": "<b>Ошибка компиляции<\/b>. Нельзя неявно инициализировать int* значением параметра типа int. Для хранения числа используйте поле int, а для выделения отдельной ячейки — например, new int(_a) с корректным управлением памятью. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Уровни доступа",
+  "title": "Какие пронумерованные строки дают ошибку при закрытом наследовании Child от Parent?",
+  "code": "class Parent\n{\npublic:\n    int a;//1\nprivate:\n    int b;//2\nprotected:\n    int c; //3\n};\nclass Child : private Parent\n{\npublic:\n    Child()\n    {\n        a = 1;//4\n        b = 2;//5\n        c = 3; //6\n    }\n};\nvoid main()\n{\n    Parent parent;//7\n    parent.a = 1;//8\n    parent.b = 2;//9\n    parent.c = 3;//10\n    Child child; //11\n    child.a = 1;//12\n    child.b = 2; //13\n    child.c = 3; //14\n}",
+  "options": [],
+  "answer": "<b>5, 9, 10, 12, 13 и 14<\/b>. Child не имеет доступа к private-полю b. Внешний код видит только public-поле a у Parent. При private-наследовании доступные public и protected члены базы становятся закрытыми для внешнего доступа через Child. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Виртуальные функции",
+  "title": "Что выведет невиртуальный print после виртуального f у двух объектов, доступных через A*?",
+  "code": "class A\n{\nprotected:\n    int a;\npublic:\n    A(int _a = 0) :a(_a) {}\n    virtual void f() { a+= 10; }\n    void print() { std::cout << a << ' '; }\n};\nclass B :public A\n{\n    int b;\npublic:\n    B(int _b = 0) : b(_b) {}\n    void f() { b += 100; }\n    void print() {std::cout << b << ' '; }\n};\nvoid main()\n{\n    A* objA = new A(5);\n    A* objB = new B(20);\n    objA->f();\n    objB->f();\n    objA->print();\n    objB->print();\n}",
+  "options": [],
+  "answer": "<b>15 0<\/b>. Первый f вызывает A::f, а второй — B::f, меняющий b. print в обоих случаях вызывает A::print. У объекта B поле a осталось равным 0, поскольку B не передавал аргументы конструктору A. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Абстрактные классы",
+  "title": "Скомпилируется ли программа, которая создаёт A objA(50) и B objB(3, 4, 5), если A::show чисто виртуальный?",
+  "code": "class A\n{\n    int a, b;\npublic:\n    A(int _a = 10, int _b = 20) : a(_a), b(_b) {}\n    virtual void show() = 0;\n};\nclass B : public A\n{\n    int c;\npublic:\n    B(int _a, int _b, int _c) : A(_a, _b), c(_c) {}\n    void show() { cout << c << \" \"; }\n};\nvoid main()\n{\n    A objA(50);\n    B objB(3, 4, 5);\n}",
+  "options": [],
+  "answer": "<b>Ошибка компиляции на A objA(50)<\/b>. Класс A абстрактный, поэтому самостоятельный объект A создать нельзя. B реализует show и сам по себе допускает создание объекта. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Конструкторы",
+  "title": "Какие из пронумерованных строк допустимы, если у A есть только A(int) без аргумента по умолчанию?",
+  "code": "class A\n{\n    int a;\npublic:\n    A(int _a) : a(_a) {}\n};\nclass B : public A\n{\n    int b;\npublic:\n    B(int _b) : A(_b), b(_b) {}\n};\nvoid main()\n{\n    A obj1(32); // 1\n    A* pobjl; // 2\n    pobjl = &obj1; // 3\n    A obj2; // 4\n    A array[80]; // 5\n}",
+  "options": [],
+  "answer": "<b>Строки 1, 2 и 3<\/b>. Для obj1 аргумент указан. Объявление указателя A* не создаёт A, а оператор &amp; берёт адрес уже существующего объекта. Для obj2 и массива нужен конструктор, вызываемый без аргументов. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Абстрактные классы",
+  "title": "Что произойдёт при линковке, если B::show() явно вызывает чисто виртуальную A::show() без определения?",
+  "code": "class A\n{\n    int a,b;\npublic:\n    A(int _a = 10, int _b = 20) : a(_a), b(_b) {}\n    virtual void show() = 0;\n};\nclass B: public A\n{\n    int c;\npublic:\n    B(int _a, int _b, int _c) : A(_a, _b), c(_c) {}\n    void show() { A::show(); cout << c << \" \";}\n};\nvoid main()\n{\n    B objB(3,4,5);\n}",
+  "options": [],
+  "answer": "<b>Ошибка линковки<\/b>. B переопределяет show, поэтому он конкретный. Квалифицированный вызов A::show() делает обычный прямой вызов базовой реализации. Для него нужно определение A::show вне класса, которого в задаче нет. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Конструкторы и наследование",
+  "title": "В каком порядке вызываются конструкторы при создании C obj(3) в цепочке A → B → C?",
+  "code": "class A\n{\n    int a;\npublic:\n    A(int _a):a(_a) {}\n};\nclass B :public A\n{\n    int b;\npublic:\n    B(int _b) :b(_b), A(_b) {}\n};\nclass C :public B\n{\n    int c;\npublic:\n    C(int _c) :c(_c), B(_c) {}\n};\nint main()\n{\n    C obj(3);\n}",
+  "options": [],
+  "answer": "<b>A(3), B(3), C(3)<\/b>. Перед выполнением тела C конструируется его базовая часть B, а внутри B сначала конструируется A. Запись собственных полей перед базовым классом в списке инициализации не меняет порядок."
+},
+{
+  "topic": "2025 · Виртуальные функции",
+  "title": "Что выведет getName для Child, ссылки Parent& и указателя Parent* на тот же объект?",
+  "code": "class Parent\n{\nprotected:\n    int value;\npublic:\n    Parent(int _value) : value(_value) {}\n    virtual const char* getName() { return \"Parent\"; }\n    int getValue() { return value; }\n};\nclass Child : public Parent\n{\npublic:\n    Child(int value) : Parent(value) {}\n    const char* getName() { return \"Child\"; }\n    int getValueDoubled() { return value * 2; }\n};\nvoid main()\n{\n    Child child(7);\n    cout << \"child is a \" << child.getName() << \" value = \" << child.getValue()\n    << \"\\n\";\n    Parent &rParent = child;\n    cout << \"rParent is a \" << rParent.getName()\n    << \" value = \" << rParent.getValue() << \"\\n\";\n    Parent * pParent = &child;\n    cout << \"pParent is a \" << pParent->getName()\n    << \" value = \" << pParent->getValue() << \"\\n\";\n}",
+  "options": [],
+  "answer": "<b>Во всех трёх вызовах getName вернёт Child, а getValue вернёт 7<\/b>. getName виртуален и определяется фактическим типом Child. Невиртуальный getValue реализован в Parent, но читает поле текущего объекта, изначально равное 7. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Классы",
+  "title": "Добавьте в Numbers метод isEqual для сравнения всех трёх координат двух объектов.",
+  "code": "class Numbers\n{\nprivate:\n    double a, b, c;\npublic:\n    void setValues(double _a, double _b, double _c)\n    {\n        a = _a;\n        b = _b;\n        c = _c;\n    }\n    void print()\n    {\n        cout << \"<\" << a << \", \" << b << \", \" << c << \">\";\n    }\n};\n\nvoid main()\n{\n    Numbers point1;\n    point1.setValues(3.0, 4.0, 5.0);\n    Numbers point2;\n    point2.setValues(3.0, 4.0, 5.0);\n    if (point1.isEqual(point2)) cout << \"point1 and point2 are equal\\n\";\n    else cout << \"point and point2 are not equal\\n\";\n    Numbers point3;\n    point3.setValues(7.0, 8.0, 9.0);\n    if (point1.isEqual(point3)) cout << \"point1 and point3 are equal\\n\";\n    else cout << \"point1 and point3 are not equal\\n\";\n}",
+  "options": [],
+  "answer": "<b>Верните true, если совпадают все три поля<\/b>. Метод класса имеет доступ к закрытым полям другого объекта того же класса. Для данных в примере достаточно точного сравнения: значения задаются одинаковыми представимыми числами. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main().<pre class=\"code answer-code\"><code>bool isEqual(const Numbers&amp; other) const {\n    return a == other.a &amp;&amp; b == other.b &amp;&amp; c == other.c;\n}<\/code><\/pre>"
+},
+{
+  "topic": "2025 · Виртуальные функции",
+  "title": "Почему objB.print() выводит одно и то же число дважды, хотя A::print невиртуальный?",
+  "code": "class A\n{\nprotected:\n    int a;\npublic:\n    A(int _a):a(_a){}\n    A(): a(15){}\n    virtual int f() { return a * 10; }\n    void print() { std::cout << f() << ' '; }\n};\nclass B :public A\n{\n    int b;\npublic:\n    B(int _b): b(_b){}\n    B(int _a, int _b): A(_a), b(_b){}\n    int f() { return a + b; }\n    void print() { A::print(); std::cout << ' ' << f() << ' '; }\n};\nvoid main()\n{\n    A objA(10);\n    B objB(20);\n    objA.print();\n    objB.print();\n}",
+  "options": [],
+  "answer": "<b>100 35  35<\/b>. Прямой вызов у B выбирает B::print. Его вызов A::print внутри вызывает виртуальный B::f. Второй вызов B::f даёт тот же результат 15 + 20. Для objA A::f возвращает 10 × 10. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Виртуальные функции",
+  "title": "Что выведут objA.print() и objB.print(), если objA создан по умолчанию, а objB — как B(10, 20)?",
+  "code": "class A\n{\nprotected:\n    int a;\npublic:\n    A(int a):a( a){}\n    A() :a(15) {}\n    virtual int f() { return a * 10; }\n    virtual void print() { cout << f() << ' '; }\n};\nclass B :public A\n{\n    int b;\npublic:\n    B(int b):b( b){}\n    B(int a,int b):A( a),b( b){}\n    int f() { return a + b; }\n    void print() { A::print();cout << ' ' << f() << ' '; }\n};\nvoid main()\n{\n    A objA;\n    B objB(10, 20);\n    objA.print();\n    objB.print();",
+  "options": [],
+  "answer": "<b>150 30  30<\/b>. Для objA значение a = 15 и A::f возвращает 150. B::print выводит 30 дважды: один раз через виртуальный f внутри A::print и второй раз напрямую. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Наследование полей",
+  "title": "Какими будут четыре поля B obj(1, 2), если и A, и B объявляют свои a и b?",
+  "code": "class A\n{\n    int a, b;\npublic:\n    A(int _a = 10, int _b = 20) :a(_a), b(_b) {}\n};\nclass B :public A\n{\n    int a, b;\npublic:\n    B(int _a, int _b) { a = _a; b = _b; }\n};\nvoid main()\n{\n    B obj(1, 2);\n}",
+  "options": [],
+  "answer": "<b>A::a = 10, A::b = 20, B::a = 1, B::b = 2<\/b>. Базовая часть конструируется с аргументами по умолчанию. Присваивания в теле B меняют одноимённые поля, объявленные в B. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Конструкторы и наследование",
+  "title": "В каком порядке выполняются тела конструкторов, если D наследует C, а C содержит поле A?",
+  "code": "class A\n{\n    int a;\npublic:\n    A(int _a = 0) : a(_a) { }\n};\nclass B\n{\n    int b;\npublic:\n    B(int _b = 0) :b(_b) { }\n};\nclass C\n{\n    int c;\n    A a;\npublic:\n    C(int _c) : c(_c), a(_c) { }\n};\nclass D : public C\n{\n    int d;\npublic:\n    D(int _d) :C(_d), d(_d) { }\n};\nvoid main()\n{\n    D obj(10);\n}",
+  "options": [],
+  "answer": "<b>A(10), C(10), D(10)<\/b>. Поле a строится до тела C. Тело конструктора D выполняется после инициализации всей базовой части C. Класс B лишь объявлен, его объектов здесь нет. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Конструкторы и наследование",
+  "title": "В каком порядке выполняются тела конструкторов, если C содержит A, а производный D содержит B?",
+  "code": "class A\n{\n    int a;\npublic:\n    A(int _a = 0) : a(_a) { }\n};\nclass B\n{\n    int b;\npublic:\n    B(int _b = 0) :b(_b) { }\n};\nclass C\n{\n    int c;\n    A a;\npublic:\n    C(int _c) : c(_c), a(_c) { }\n};\nclass D : public C\n{\n    int d;\n    B b;\npublic:\n    D(int _d) :C(_d), b(_d), d(_d) { }\n};\nvoid main()\n{\n    D obj(10);\n}",
+  "options": [],
+  "answer": "<b>A(10), C(10), B(10), D(10)<\/b>. Сначала целиком инициализируется базовая часть C вместе со своим A, затем поле B у D, затем выполняется тело D. Примитивные поля c и d не вызывают конструкторов классов. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Виртуальные функции",
+  "title": "Что выведет программа, если и f, и print виртуальные, а B::f добавляет 100 к b?",
+  "code": "class A {\n    protected :\n    int a;\n    public:A(int _a = 0) :a(_a) {}\n    virtual void f() { a += 10; }\n    virtual void print() { cout << a << ' '; }\n};\nclass B :public A\n{\n    int b;\npublic:\n    B(int _b = 0) :b(_b) {}\n    void f() { b += 100; }\n    void print() { cout <<b<<' '; }\n};\nint main()\n{\n    A* objA = new A(5);\n    A* objB = new B(20);\n    objA->f();\n    objB->f();\n    objA->print();\n    objB->print();\n}",
+  "options": [],
+  "answer": "<b>15 120<\/b>. Для объекта A вызываются A::f и A::print, дающие 5 + 10. Для фактического B виртуальный вызов выбирает B::f и B::print. Поле b меняется с 20 на 120."
+},
+{
+  "topic": "2025 · Виртуальные функции",
+  "title": "Что выведет виртуальный B::print через A*, если f() у A не виртуальный?",
+  "code": "class A {\nprotected:\n    int a;\npublic:\n    A(int _a) : a(_a) {}\n    A() : a(15) {}\n    int f() { return a * 10; }\n    virtual void print() { cout << f() << ' '; }\n};\nclass B: public A {\n    int b;\npublic:\n    B(int _b) : b(_b) {}\n    B(int _a, int _b) : A(_a), b(_b) {}\n    int f() { return a + b; }\n    void print() { A::print(); cout << ' ' << f() << ' '; }\n};\nint main() {\n    A* objA = new B(20);\n    objA->print();\n}",
+  "options": [],
+  "answer": "<b>150  35<\/b>. Вызов print идёт в B::print. Внутри A::print невиртуальный вызов A::f возвращает 15 × 10. Следующий вызов f находится в B::print и выбирает B::f, то есть 15 + 20."
+},
+{
+  "topic": "2025 · Статические поля",
+  "title": "Что напечатают first.value и second.value после first.value = 4, если value объявлено static?",
+  "code": "#include <iostream>\nusing namespace std;\nclass A\n{\npublic:\n    static int value;\n};\nint A:: value = 3;\nint main()\n{\n    A first;\n    A second;\n    first.value =4;\n    cout<< first.value <<second.value;\n}",
+  "options": [],
+  "answer": "<b>44<\/b>. Поле A::value общее для всех объектов A. Оба обращения дают 4. В выбранном фрагменте между значениями нет разделителя."
+},
+{
+  "topic": "2025 · Перегрузка операторов",
+  "title": "Перегрузите префиксный ++ для номера месяца: после 12 должен снова идти 1.",
+  "code": "class Number {\nprivate:\n    int number;\npublic:\n    Number(int _number = 1) :number(_number) {}\n};",
+  "options": [],
+  "answer": "<b>Верните ссылку на изменённый объект<\/b>. Префикс увеличивает номер на единицу, а в декабре устанавливает номер 1. Ссылка указывает на этот же объект.<pre class=\"code answer-code\"><code>Number&amp; operator++() {\n    number = (number == 12 ? 1 : number + 1);\n    return *this;\n}<\/code><\/pre>"
+},
+{
+  "topic": "2025 · Конструкторы и const",
+  "title": "Скомпилируется ли Values(), если const int m получает значение через присваивание m = 3 в теле?",
+  "code": "class Values\n{\nprivate:\n    const int m;\npublic:\n    Values()\n    {\n        m = 3;\n    }\n};",
+  "options": [],
+  "answer": "<b>Ошибка компиляции<\/b>. Константное поле нужно инициализировать до начала тела конструктора. Присваивание константному полю внутри тела также запрещено. Здесь подходит Values() : m(3) {}."
+},
+{
+  "topic": "2025 · Перегрузка операторов",
+  "title": "Перегрузите + для Dollars как метод класса. Сложите Dollars(7) и Dollars(9).",
+  "code": "class Dollars\n{\nprivate:\n    int d;\npublic:\n    Dollars(int _d) { d = _d; };\n    int getDollars() const { return d; };\n};",
+  "options": [],
+  "answer": "<b>Сумма равна 16<\/b>. Левый операнд становится текущим объектом, а правый передаётся параметром. Возвращается новый Dollars, поэтому исходные операнды сохраняют свои значения.<pre class=\"code answer-code\"><code>Dollars operator+(const Dollars&amp; other) const {\n    return Dollars(d + other.d);\n}<\/code><\/pre>"
+},
+{
+  "topic": "2025 · Дружественные классы",
+  "title": "Какое направление доступа задаёт friend class D внутри класса V?",
+  "code": "Class V\n{\nprivate:\n    int intValue;\n    double dValue;\npublic:\n    Value(int intV, double dV)\n    {\n        intValue=intV;\n        dValue=dV;\n    }\n    friend class D;\n};",
+  "options": [],
+  "answer": "<b>Методы D получают доступ к закрытым членам V<\/b>. Класс V сам предоставляет доступ классу D. Чтобы у V появился доступ к закрытым членам D, требуется отдельное предоставление доступа в D."
+},
+{
+  "topic": "2025 · Перегрузка операторов",
+  "title": "Перегрузите постфиксный ++ для номера дня недели: после 7 должен снова идти 1.",
+  "code": "class Number\n{\nprivate:\n    int number;\npublic:\n    Number(int _number = 1) : number(_number) {}\n};",
+  "options": [],
+  "answer": "<b>Верните копию старого значения<\/b>. Фиктивный параметр int отличает постфиксную форму. Сначала сохраняется копия до увеличения, затем меняется текущий номер, и возвращается старая копия по значению.<pre class=\"code answer-code\"><code>Number operator++(int) {\n    Number old = *this;\n    number = (number == 7 ? 1 : number + 1);\n    return old;\n}<\/code><\/pre>"
+},
+{
+  "topic": "2025 · Конструкторы",
+  "title": "Опишите три конструктора Dog: имя; имя и рост; имя, рост и цвет.",
+  "code": "class Dog {\n    std::string name;\n    int height;\n    std::string color;\npublic:\n    // Три конструктора\n};",
+  "options": [],
+  "answer": "<b>Короткие конструкторы могут вызвать полный конструктор<\/b>. Для неуказанных полей здесь выбраны рост 0 и пустая строка цвета. Каждый объект получает определённые значения всех полей.<pre class=\"code answer-code\"><code>explicit Dog(const std::string&amp; n) : Dog(n, 0, &quot;&quot;) {}\nDog(const std::string&amp; n, int h) : Dog(n, h, &quot;&quot;) {}\nDog(const std::string&amp; n, int h, const std::string&amp; c)\n    : name(n), height(h), color(c) {}<\/code><\/pre>"
+},
+{
+  "topic": "2025 · Дружественные классы",
+  "title": "Добавьте в S метод isEqual для сравнения закрытых value у объектов A и S.",
+  "code": "class A\n{\nprivate:\n    int value;\npublic:\n    A() { value = 0; }\n    void add(int _value) { value += _value; }\n};\nclass S\n{\nprivate:\n    int value;\npublic:\n    S(int _value) { value = _value; }\n};",
+  "options": [],
+  "answer": "<b>Дайте методу доступ к A::value<\/b>. Одного метода в S недостаточно: A::value закрыто, а открытого метода чтения нет. Можно объявить S другом класса A, затем сравнить поля. Если разрешено изменить интерфейс A, открытый const-геттер тоже подходит.<pre class=\"code answer-code\"><code>class A {\n    int value = 0;\n    friend class S;\npublic:\n    void add(int amount) { value += amount; }\n};\n\nclass S {\n    int value;\npublic:\n    S(int v) : value(v) {}\n    bool isEqual(const A&amp; other) const {\n        return value == other.value;\n    }\n};<\/code><\/pre>"
+},
+{
+  "topic": "2025 · Наследование полей",
+  "title": "Какие поля B obj(1, 2) инициализируются, если B объявляет свои a и b, но вызывает только A(_a, _b)?",
+  "code": "class A\n{\n    int a, b;\npublic:\n    A(int _a, int _b) : a(_a), b(_b) { }\n};\nclass B : public A\n{\n    int a, b;\npublic:\n    B(int _a, int _b) : A(_a, _b) { }\n};\nvoid main()\n{\n    B obj(1, 2);\n}",
+  "options": [],
+  "answer": "<b>A::a = 1 и A::b = 2. У B::a и B::b определённых значений нет<\/b>. Список инициализации передаёт значения базовому подобъекту. Собственные поля B — отдельные int без инициализаторов. Для локального объекта их нельзя читать как гарантированные числа. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Конструкторы",
+  "title": "Опишите три конструктора Circle: радиус; координаты и радиус; координаты, радиус и цвет.",
+  "code": "class Circle {\n    double centerX, centerY, radius;\n    int color;\npublic:\n    // Три конструктора\n};",
+  "options": [],
+  "answer": "<b>Полный конструктор инициализирует четыре поля<\/b>. Короткие конструкторы делегируют ему и подставляют центр (0, 0) и цвет 0 там, где этих аргументов нет. Конкретный цвет по умолчанию в условии не задан.<pre class=\"code answer-code\"><code>explicit Circle(double r) : Circle(0.0, 0.0, r, 0) {}\nCircle(double x, double y, double r) : Circle(x, y, r, 0) {}\nCircle(double x, double y, double r, int c)\n    : centerX(x), centerY(y), radius(r), color(c) {}<\/code><\/pre>"
+},
+{
+  "topic": "2025 · Копирование и память",
+  "title": "Напишите конструктор копирования класса с полями int val1 и double* val2.",
+  "code": "class Value {\n    int val1;\n    double* val2;\n};",
+  "options": [],
+  "answer": "<b>Для владеющего указателя скопируйте объект, на который он указывает<\/b>. Если val2 владеет одним double, выделяем отдельный double и копируем значение, отдельно обрабатывая nullptr. Деструктор должен освобождать свою память. Для невладеющего указателя копируют сам адрес.<pre class=\"code answer-code\"><code>Value(const Value&amp; other)\n    : val1(other.val1),\n      val2(other.val2 ? new double(*other.val2) : nullptr) {}<\/code><\/pre>"
+},
+{
+  "topic": "2025 · Уровни доступа",
+  "title": "Какие пронумерованные строки дают ошибку при открытом наследовании Child от Parent?",
+  "code": "class Parent\n{\npublic:\n    int a; // 1\nprivate:\n    int b; // 2\nprotected:\n    int c; // 3\n};\nclass Child : public Parent\n{\npublic:\n    Child() {\n        a = 1; // 4\n        b = 2; // 5\n        c = 3; // 6\n    }\n};\nvoid main()\n{\n    Parent parent; // 7\n    parent.a = 1; // 8\n    parent.b = 2; // 9\n    parent.c = 3; // 10\n    Child child; // 11\n    child.a = 1; // 12\n    child.b = 2; // 13\n    child.c = 3; // 14\n}",
+  "options": [],
+  "answer": "<b>5, 9, 10, 13 и 14<\/b>. Конструктор Child может обращаться к a и c, но не к private-полю b. Извне public-поле a доступно и через Parent, и через Child. Поля b и c извне недоступны. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Конструкторы",
+  "title": "Какие из пронумерованных строк допустимы, если у конструктора A есть аргумент по умолчанию?",
+  "code": "class A\n{\n    int a;\npublic:\n    A(int _a = 0) :a(_a) {}\n};\nclass B : public A {\n    int b;\npublic:\n    B(int _b) :A(_b), b(_b) {}\n};\nvoid main()\n{\n    A obj1(32); // 1)\n    A* pobj1; // 2)\n    pobj1 = &obj1; // 3)\n    A obj2; // 4)\n    A array[80]; //5\n    return;\n}",
+  "options": [],
+  "answer": "<b>Все пять строк: 1, 2, 3, 4 и 5<\/b>. A(32) передаёт аргумент явно. Объявление указателя и получение адреса obj1 не требуют создания A. A obj2 и A array[80] используют A(0) через параметр по умолчанию. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Ссылки и цепочки вызовов",
+  "title": "Что выведет Mathem, если выполнить operation.add(7).sub(5)?",
+  "code": "class Mathem\n{\nprivate:\n    int value;\npublic:\n    Mathem() { value = 0; }\n    Mathem& add(int _value) { value += _value; return *this; }\n    Mathem& sub(int _value) { value -= _value; return *this; }\n    int getValue() { return value; }\n};\nint main()\n{\n    Mathem operation;\n    operation.add(7).sub(5);\n    cout << operation.getValue() << \"\\n\";\n    return 0;\n}",
+  "options": [],
+  "answer": "<b>2<\/b>. add возвращает Mathem&amp; на текущий объект, поэтому sub вызывается для того же operation. Значение меняется с 0 на 7 и затем на 2."
+},
+{
+  "topic": "2025 · Копирование и память",
+  "title": "Напишите конструктор копирования класса с полями int* val1 и float val2.",
+  "code": "class Value {\n    int* val1;\n    float val2;\n};",
+  "options": [],
+  "answer": "<b>Скопируйте float и создайте отдельный int, если val1 им владеет<\/b>. Копия не должна освобождать память исходного объекта. Для nullptr сохраняем nullptr. Если val1 указывает на массив, для глубокого копирования нужна длина массива.<pre class=\"code answer-code\"><code>Value(const Value&amp; other)\n    : val1(other.val1 ? new int(*other.val1) : nullptr),\n      val2(other.val2) {}<\/code><\/pre>"
+},
+{
+  "topic": "2025 · Перегрузка операторов",
+  "title": "Перегрузите + для Dollars как дружественную функцию. При сложении 7 и 9 должен получиться Dollars(16).",
+  "code": "class Dollars\n{\nprivate:\n    int d;\npublic:\n    Dollars(int _d) { d = _d; }\n    int getDollars() const { return d; }\n};\n\nint main()\n{\n    Dollars dollars1(7);\n    Dollars dollars2(9);\n    Dollars dollarsSum = dollars1 + dollars2;\n    cout << \"I have \" << dollarsSum.getDollars() << \" dollars.\" << endl;\n    return 0;\n}",
+  "options": [],
+  "answer": "<b>Свободный operator+ принимает оба операнда<\/b>. Дружба даёт доступ к d у обоих объектов. Результат возвращается по значению. Добавьте определение friend в тело класса.<pre class=\"code answer-code\"><code>friend Dollars operator+(const Dollars&amp; lhs, const Dollars&amp; rhs) {\n    return Dollars(lhs.d + rhs.d);\n}<\/code><\/pre>"
+},
+{
+  "topic": "2025 · Статическое связывание",
+  "title": "Что выведут прямые вызовы objA.show() и objB.show() при A objA(1) и B objB(2, 3)?",
+  "code": "class A\n{\nprotected:\n    int a;\npublic:\n    A(int _a = 0) : a(_a) {}\n    void show() { cout << a << \" \"; }\n};\nclass B : public A\n{\n    int b;\npublic:\n    B(int _a, int _b) :A(_a), b(_b) {}\n    void show() { cout << a << \" \" << b << \" \"; }\n};\nvoid main()\n{\n    A objA(1);\n    B objB(2, 3);\n    objA.show();\n    objB.show();\n}",
+  "options": [],
+  "answer": "<b>1 2 3<\/b>. Прямой вызов у A выводит 1. У B вызывается его собственный show(), который выводит a = 2 и b = 3. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Перегрузка операторов",
+  "title": "Перегрузите * как дружественную функцию для Dollars(5) * 5 и 5 * Dollars(5).",
+  "code": "class Dollars\n{\nprivate:\n    int d;\npublic:\n    Dollars(int _d) { d = _d; }\n    int getDollars() const { return d; }\n};\n\nint main()\n{\n    Dollars d1 = Dollars(5) * 5;\n    Dollars d2 = 5 * Dollars(5);\n    cout << \"I have \" << d1.getDollars() << \" dollars.\" << endl;\n    cout << \"I have \" << d2.getDollars() << \" dollars.\" << endl;\n    return 0;\n}",
+  "options": [],
+  "answer": "<b>Оба выражения дают Dollars(25)<\/b>. Нужны две сигнатуры, по одной на каждый порядок операндов. Вторая перегрузка делегирует умножение первой.<pre class=\"code answer-code\"><code>friend Dollars operator*(const Dollars&amp; amount, int factor) {\n    return Dollars(amount.d * factor);\n}\n\nfriend Dollars operator*(int factor, const Dollars&amp; amount) {\n    return amount * factor;\n}<\/code><\/pre>"
+},
+{
+  "topic": "2025 · Статическое связывание",
+  "title": "Что выведет программа, если modifyX виртуальный только в Derived, а вызовы идут через Base*?",
+  "code": "class Base\n{\nprotected:\n    int x;\npublic:\n    Base(int _x = 10) { x = _x; }\n    void showX() { cout << \"x=\" << x << \"\"; }\n    void modifyX() { x *= 2; }\n};\nclass Derived : public Base\n{\npublic:\n    virtual void modifyX() { x /= 2; }\n};\nvoid main() {\n    Base b;\n    Derived d;\n    b.showX();\n    d.showX();\n    Base* pB;\n    pB = &b;\n    pB->modifyX();\n    pB->showX();\n    pB = &d;\n    pB->modifyX();\n    pB->showX();\n}",
+  "options": [],
+  "answer": "<b>x=10x=10x=20x=20<\/b>. В Base метод modifyX невиртуален. Вызов через Base* всегда выбирает Base::modifyX, поэтому оба значения умножаются на 2. Вывод идёт без разделителей. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Виртуальные функции",
+  "title": "Что выведет objA->print() при new B(20), если у B также есть двухаргументный конструктор?",
+  "code": "class A\n{\nprotected:\n    int a;\npublic:\n    A(int a) : a(a) {}\n    A() : a(15) {}\n    virtual int f() { return a * 10; }\n    virtual void print() { cout << f() << \" \"; }\n};\nclass B : public A\n{\n    int b;\npublic:\n    B(int _b) : b(_b) {}\n    B(int _a, int _b) : A(a), b(_b) {}\n    int f() { return a + b; }\n    void print() { A::print(); cout << \" \" << f() << \" \"; }\n};\nvoid main()\n{\n    A* objA = new B(20);\n    objA->print();\n}",
+  "options": [],
+  "answer": "<b>35  35<\/b>. Вызывается одноаргументный B(20), который инициализирует b = 20 и использует A() с a = 15. Оба вызова f выбирают B::f и возвращают 35. Двухаргументный конструктор в этой программе не выполняется. Разбор относится к телу учебного примера. В стандартном C++ точка входа имеет сигнатуру int main()."
+},
+{
+  "topic": "2025 · Виртуальные функции",
+  "title": "Что выведет один A*, последовательно указывающий на A и на B с разными реализациями plus()?",
+  "code": "class A {\nprotected:\n    int x;\npublic:\n    A(int _x = 10) { x = _x; }\n    virtual void plus() { x += 10; }\n    void print() { cout << x << \" \"; }\n};\n\nclass B : public A {\npublic:\n    B(int _x = 1) : A(_x) {}\n    void plus() { x += 500; }\n};\n\nint main() {\n    A a;\n    B b(3);\n    a.print();\n    b.print();\n    A* p = &a;\n    p->plus();\n    p->print();\n    p = &b;\n    p->plus();\n    p->print();\n}",
+  "options": [],
+  "answer": "<b>10 3 20 503<\/b>. Сначала печатаются начальные значения 10 и 3. Через p на A плюсует 10. Когда p указывает на B, виртуальный plus добавляет 500 к 3. Общий невиртуальный print читает поле текущего объекта."
+},
+{
+  "topic": "2025 · Абстрактные классы",
+  "title": "Что выведет программа, если B наследует plus() и реализует чисто виртуальный print()?",
+  "code": "class A {\nprotected:\n    int x, y;\npublic:\n    A(int _x = 10, int _y = 20) : x(_x), y(_y) {}\n    virtual void plus() { x += 10; }\n    virtual void print() = 0;\n};\n\nclass B : public A {\npublic:\n    B(int _x = 1) : A(_x) {}\n    void print() { cout << x + y; }\n};\n\nint main() {\n    A* p = new B();\n    p->plus();\n    p->print();\n}",
+  "options": [],
+  "answer": "<b>31<\/b>. B() передаёт базе x = 1, а y получает 20 по умолчанию. A::plus увеличивает x до 11. Виртуальный B::print печатает сумму 11 + 20."
+},
+{
+  "topic": "2025 · Копирование и память",
+  "title": "Напишите конструктор копирования класса с полями int n и int* arr, где arr хранит одномерный массив из n элементов.",
+  "code": "class Array {\n    int n;\n    int* arr;\n};",
+  "options": [],
+  "answer": "<b>Выделите собственный массив и скопируйте n элементов<\/b>. При обычном копировании указателя оба объекта делили бы память. Глубокая копия сохраняет размер и выделяет свой буфер. У владеющего массива нужен деструктор с delete[] и согласованный оператор присваивания.<pre class=\"code answer-code\"><code>Array(const Array&amp; other)\n    : n(other.n), arr(n &gt; 0 ? new int[n] : nullptr) {\n    for (int i = 0; i &lt; n; ++i)\n        arr[i] = other.arr[i];\n}<\/code><\/pre>"
+},
+{
+  "topic": "2025 · Перегрузка операторов",
+  "title": "Как объявить перегрузку для std::cout << obj, если obj имеет тип MyClass? Какой способ выбрать?",
+  "code": "std::cout << obj;",
+  "options": [],
+  "answer": "<b>Свободный std::ostream&amp; operator&lt;&lt;(std::ostream&amp; out, const MyClass&amp; obj)<\/b>. Левый операнд имеет тип std::ostream, поэтому метод MyClass не подходит для такого порядка. Если реализация должна читать закрытые поля, объявите свободную функцию другом MyClass. При достаточном открытом интерфейсе подойдёт обычная свободная функция.<pre class=\"code answer-code\"><code>friend std::ostream&amp; operator&lt;&lt;(std::ostream&amp; out, const MyClass&amp; obj);<\/code><\/pre>"
+},
+{
+  "topic": "2025 · Наследование полей",
+  "title": "Какие значения имеют одноимённые поля x у objA(1), objB(2) и objC(3)?",
+  "code": "class A {\n    int x;\npublic:\n    A(int a = 10) : x(a) {}\n};\n\nclass B : public A {\n    int x;\npublic:\n    B(int b) { x = b; }\n};\n\nclass C : public B {\n    int x;\npublic:\n    C(int z) : B(z - 10) { x = z; }\n};\n\nint main() {\n    A objA(1);\n    B objB(2);\n    C objC(3);\n}",
+  "options": [],
+  "answer": "<b>objA: A::x = 1. objB: A::x = 10, B::x = 2. objC: A::x = 10, B::x = -7, C::x = 3<\/b>. Поле x каждого класса — отдельное. B не передаёт аргумент конструктору A, поэтому A::x получает 10. C вызывает B(3 − 10), затем присваивает своему x исходное значение 3."
+}
 ],
 "other":[],
 "ai": [
