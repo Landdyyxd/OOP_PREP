@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark light">
+<title>ООП C++ — подготовка к экзамену</title>
+<style>
+:root{--bg:#090d18;--surface:#111827;--surface2:#172235;--text:#eef2ff;--muted:#91a0b8;--line:#26344b;--accent:#8b7cff;--accent2:#5de0c1;--danger:#ff7185;--shadow:0 18px 55px #0005}
+[data-theme=light]{--bg:#f3f5fb;--surface:#fff;--surface2:#f0f2fb;--text:#171b2c;--muted:#68728a;--line:#e1e5ef;--accent:#5548dc;--accent2:#087f68;--danger:#c93652;--shadow:0 14px 40px #25345a14}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#5548dc20,transparent 34%),radial-gradient(ellipse at 100% 20%,#31c6a012,transparent 30%),var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;transition:.2s}
+button,input{font:inherit}.shell{max-width:1080px;margin:auto;padding:34px 22px 80px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:13px}.logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),#4f9bff);font-weight:900;color:white;box-shadow:0 8px 25px #6759dc55}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2);font-weight:800}.brand h1{font-size:19px;line-height:1.2;margin:3px 0 0}.header-actions{display:flex;gap:9px}.ghost,.primary,.tab,.answer-btn{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--surface);color:var(--text);cursor:pointer;transition:.18s}.ghost:hover,.tab:hover{border-color:var(--accent);transform:translateY(-1px)}.hero{border:1px solid var(--line);border-radius:24px;padding:28px;background:linear-gradient(120deg,#6759dc22,transparent 65%),var(--surface);box-shadow:var(--shadow);margin-bottom:20px;position:relative;overflow:hidden}.hero:after{content:"C++";position:absolute;right:24px;bottom:-34px;font-size:110px;font-weight:950;letter-spacing:-.1em;color:var(--accent);opacity:.08;pointer-events:none}.hero h2{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:5px 0 10px;letter-spacing:-.04em}.hero p{color:var(--muted);max-width:650px;margin:0}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.stat{background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:9px 13px;min-width:110px}.stat strong{display:block;font-size:20px}.stat span{font-size:12px;color:var(--muted)}
+.toolbar{display:grid;grid-template-columns:1fr auto;gap:12px;margin:20px 0}.search-wrap{position:relative}.search-wrap span{position:absolute;left:15px;top:10px;color:var(--muted)}.search{width:100%;padding:12px 15px 12px 43px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);outline:none}.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8b7cff22}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{padding:9px 16px;font-weight:700}.tab.active{background:var(--accent);border-color:var(--accent);color:white}.filters{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 14px;color:var(--muted);font-size:13px}.filters select{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+.list{display:grid;gap:13px}.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:19px 20px;box-shadow:0 5px 22px #0000000a;transition:border-color .2s,transform .2s}.card:hover{border-color:#8b7cff77;transform:translateY(-1px)}.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.topic{color:var(--accent2);font-size:11px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}.number{font-size:12px;color:var(--muted);background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:3px 8px}.question{font-size:16px;font-weight:750;line-height:1.4;margin:0 0 13px}.code{background:#080e1a;color:#dbe7ff;border:1px solid #293650;border-radius:12px;padding:15px 16px;overflow:auto;font:12.5px/1.6 "SFMono-Regular",Consolas,monospace;white-space:pre;margin:0 0 14px;tab-size:4}.options{display:grid;gap:7px;margin:0 0 14px;padding:0}.option{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);background:var(--surface2);padding:9px 11px;border-radius:10px;color:var(--text);font-size:13.5px}.option:before{content:"";width:7px;height:7px;flex:0 0 7px;margin-top:7px;border-radius:50%;background:var(--accent)}.option.correct{border-color:var(--accent2);background:color-mix(in srgb,var(--accent2) 10%,var(--surface2))}.answer-btn{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:750;padding:8px 13px;font-size:13px}.answer-btn:hover{filter:brightness(1.1)}.answer{display:none;margin-top:13px;padding:14px 15px;border:1px solid color-mix(in srgb,var(--accent2) 40%,var(--line));border-left:3px solid var(--accent2);border-radius:11px;background:color-mix(in srgb,var(--accent2) 8%,var(--surface2));font-size:13.5px}.answer.open{display:block}.answer b{color:var(--accent2)}.empty{text-align:center;padding:50px 20px;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:11px;color:var(--muted)}
+
+.login-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 15% 10%,#6759dc38,transparent 38%),var(--bg)}.login-card{width:min(420px,100%);padding:30px;border:1px solid var(--line);border-radius:24px;background:var(--surface);box-shadow:var(--shadow)}.login-mark{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),#4f9bff);color:white;font-weight:900;font-size:20px;margin-bottom:18px}.login-card h2{margin:0 0 6px;font-size:25px}.login-card p{color:var(--muted);margin:0 0 20px}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:13px;color:var(--muted);font-weight:700}.field input,.field textarea,.field select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface2);color:var(--text);outline:none}.field textarea{min-height:84px;resize:vertical}.login-error{color:var(--danger);font-size:13px;min-height:20px}.primary{background:var(--accent);border-color:var(--accent);color:white;font-weight:800;width:100%;padding:12px}.hidden{display:none!important}.admin-tools{border:1px solid color-mix(in srgb,var(--accent2) 45%,var(--line));border-radius:18px;background:var(--surface);padding:20px;margin:20px 0}.admin-tools h3{margin:0 0 4px}.admin-tools>p{margin:0 0 12px;color:var(--muted);font-size:13px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.admin-grid .wide{grid-column:1/-1}.admin-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.admin-actions .primary{width:auto}.admin-note{font-size:12px;color:var(--muted)}.user-chip{font-size:12px;color:var(--accent2);font-weight:800;padding:7px 10px;border:1px solid var(--line);border-radius:10px}.logout{white-space:nowrap}.question-photo{display:block;max-width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin:0 0 14px;border:1px solid var(--line)}
+@media(max-width:650px){.shell{padding:20px 13px 55px}header{align-items:flex-start}.brand h1{font-size:16px}.logo{width:40px;height:40px}.ghost{padding:8px 10px;font-size:12px}.hero{padding:22px 19px}.hero:after{font-size:75px;right:14px}.toolbar{grid-template-columns:1fr}.tabs{display:grid;grid-template-columns:repeat(4,1fr)}.tab{padding:9px 5px;font-size:13px}.card{padding:15px}.question{font-size:15px}.code{font-size:11.5px}.filters{align-items:flex-start;flex-direction:column}}
+
+.exam-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;padding:12px 18px;background:linear-gradient(120deg,#5de0c122,#6759dc22),var(--surface);color:var(--text);font-weight:800;cursor:pointer;margin:4px 0 18px;font-size:15px}
+.exam-badge:hover{border-color:var(--accent2)}
+.exam-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.exam-timer{font-weight:900;font-size:20px;color:var(--accent2)}
+.exam-timer.danger{color:var(--danger)}
+.exam-option{display:flex;gap:10px;align-items:center;padding:9px 11px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer;background:var(--surface2)}
+.exam-option input{accent-color:var(--accent)}
+.exam-option.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface2))}
+
+</style>
+</head>
+<body>
+<div class="login-screen" id="loginScreen">
+ <form class="login-card" id="loginForm">
+  <div class="login-mark">C++</div><div class="eyebrow">экзаменационный тренажёр</div>
+  <h2>Вход в систему</h2><p>Войди, чтобы открыть базу вопросов.</p>
+  <div class="field"><label for="loginName">Логин</label><input id="loginName" autocomplete="username" required placeholder="Введите логин"></div>
+  <div class="field"><label for="loginPassword">Пароль</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Введите пароль"></div>
+  <div class="login-error" id="loginError" role="alert"></div>
+  <button class="primary" type="submit">Войти</button>
+ </form>
+</div>
+<div class="shell hidden" id="appShell">
+<header>
+ <div class="brand"><div class="logo">C++</div><div><div class="eyebrow">экзаменационный тренажёр</div><h1>ООП C++ · подготовка</h1></div></div>
+ <div class="header-actions"><span class="user-chip" id="userChip"></span><button class="ghost" id="themeBtn" type="button">☀️ Светлая тема</button><button class="ghost logout" id="logoutBtn" type="button">Выйти</button></div>
+</header>
+<section class="hero">
+ <div class="eyebrow">Твоя база вопросов</div>
+ <h2>Разберись в C++<br>до автоматизма.</h2>
+ <p>Вопросы по наследованию, виртуальным функциям, friend, static, шаблонам и перегрузке операторов. Сначала подумай — потом открывай разбор. В разделе «ИИ» — дополнительные авторские тренировочные вопросы по тем же темам.</p>
+ <div class="stats"><div class="stat"><strong id="totalStat">56</strong><span>вопросов в базе</span></div><div class="stat"><strong>8</strong><span>тематических блоков</span></div><div class="stat"><strong>2026</strong><span>основной вариант</span></div></div>
+</section>
+<section class="admin-tools hidden" id="adminPanel">
+ <h3>Панель администратора</h3><p>Добавление заданий в текущую базу. Можно прикрепить фотографию условия.</p>
+ <form id="addQuestionForm">
+  <div class="admin-grid">
+   <div class="field"><label for="newTopic">Тема / раздел</label><input id="newTopic" required placeholder="Например: Тема 2 · Уровень 1"></div>
+   <div class="field"><label for="newYear">Добавить в раздел</label><select id="newYear"><option value="2026">2026</option><option value="2025">2025</option><option value="ai">Вопросы из ИИ</option></select></div>
+   <div class="field wide"><label for="newTitle">Текст задания</label><textarea id="newTitle" required placeholder="Введите условие задания"></textarea></div>
+   <div class="field wide"><label for="newCode">Код C++ (необязательно)</label><textarea id="newCode" placeholder="Вставьте код программы"></textarea></div>
+   <div class="field wide"><label for="newOptions">Варианты ответов (каждый с новой строки)</label><textarea id="newOptions" placeholder="Вариант 1&#10;Вариант 2"></textarea></div>
+   <div class="field wide"><label for="newAnswer">Правильный ответ и объяснение</label><textarea id="newAnswer" required placeholder="Напишите правильный ответ и разбор"></textarea></div>
+   <div class="field wide"><label for="newPhoto">Фотография задания (необязательно)</label><input id="newPhoto" type="file" accept="image/*"></div>
+  </div>
+  <div class="admin-actions"><button class="primary" type="submit">＋ Добавить задание</button><span class="admin-note" id="adminStatus">Добавленные задания сохраняются в этом браузере на этом устройстве.</span></div>
+ </form>
+</section>
+
+<button class="exam-badge" id="examStartBtn" type="button">🎓 Пробный экзамен · 16 вопросов · 30 минут</button>
+<section class="admin-tools hidden" id="examPanel">
+ <div class="exam-header"><div><div class="eyebrow">тренировка</div><h3 style="margin:3px 0">Пробный экзамен</h3></div><div class="exam-timer" id="examTimer">30:00</div></div>
+ <p class="admin-note" id="examProgress">Выбери один вариант в каждом вопросе.</p>
+ <div id="examQuestions" class="list"></div>
+ <div class="admin-actions" style="margin-top:16px"><button class="primary" id="examSubmitBtn" type="button">Завершить экзамен</button><button class="ghost" id="examQuitBtn" type="button">Выйти без результата</button></div>
+ <div id="examResult" class="answer" style="display:none"></div>
+</section>
+
+<div class="toolbar">
+ <div class="search-wrap"><span>⌕</span><input id="search" class="search" type="search" placeholder="Поиск по вопросу, коду или теме..."></div>
+ <div class="tabs" role="tablist"><button class="tab active" data-year="2026">2026</button><button class="tab" data-year="2025">2025</button><button class="tab" data-year="ai">ИИ</button></div>
+</div>
+<div class="filters"><span id="countLabel">Показаны все вопросы</span><select id="topicFilter" aria-label="Фильтр по теме"><option value="">Все темы</option></select></div>
+<main id="questions" class="list" aria-live="polite">
+<article class="card">
+<div class="card-top"><span class="topic">Тема 6 · Уровень 3</span><span class="number">Вопрос 1</span></div>
+<h3 class="question">Что выдаст программа при цепочке вывода двух объектов?</h3>
+<pre class="code"><code>#include &lt;iostream&gt;
+using namespace std;
+class Pair {
+    int a, b;
+public:
+    Pair(int x = 0, int y = 0) : a(x), b(y) {}
+    friend ostream&amp; operator&lt;&lt;(ostream&amp; os, const Pair&amp; p) {
+        os &lt;&lt; p.a &lt;&lt; &quot;:&quot; &lt;&lt; p.b;
+        return os;
+    }
+};
+int main() {
+    Pair p1(1, 2), p2(3, 4);
+    cout &lt;&lt; p1 &lt;&lt; &quot; &quot; &lt;&lt; p2;
+}</code></pre>
+<ul class="options"><li class="option">1:2 3:4</li><li class="option">3:4 1:2</li><li class="option">1:2</li><li class="option">1 2 3 4</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильный ответ: <b>1:2 3:4</b>. Оператор &lt;&lt; возвращает ссылку на поток, поэтому можно продолжать цепочку вывода. Сначала печатается p1, затем пробел и p2.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 7 · Уровень 3</span><span class="number">Вопрос 2</span></div>
+<h3 class="question">Что выведет программа со статическим счётчиком в шаблоне класса Pair?</h3>
+<pre class="code"><code>template &lt;class X&gt;
+class Pair {
+    X a, b;
+public:
+    static int count;
+    Pair(X x1, X x2) : a(x1), b(x2) { count++; }
+};
+template &lt;class X&gt;
+int Pair&lt;X&gt;::count = 0;
+int main() {
+    Pair&lt;int&gt; p1(1, 2), p2(3, 4);
+    Pair&lt;double&gt; p3(1.5, 2.5);
+    cout &lt;&lt; Pair&lt;int&gt;::count &lt;&lt; endl;
+    cout &lt;&lt; Pair&lt;double&gt;::count &lt;&lt; endl;
+    { Pair&lt;int&gt; p4(5, 6); }
+    cout &lt;&lt; p1.count &lt;&lt; endl;
+    cout &lt;&lt; Pair&lt;int&gt;::count &lt;&lt; endl;
+}</code></pre>
+<ul class="options"><li class="option">2 1 2 2</li><li class="option">3 2 3 3</li><li class="option">2 1 3 3</li><li class="option">3 1 3 3</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильный ответ: <b>2 1 3 3</b>. У каждого типа шаблона свой статический счётчик. Для Pair&lt;int&gt; созданы p1 и p2 — 2; для Pair&lt;double&gt; — 1. После создания p4 счётчик int становится 3. p1.count и Pair&lt;int&gt;::count обращаются к одному счётчику.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 6 · Уровень 2</span><span class="number">Вопрос 3</span></div>
+<h3 class="question">Допишите Inspector::sum, который складывает закрытые поля точки благодаря дружбе классов.</h3>
+<pre class="code"><code>class Point {
+    int x, y;
+public:
+    Point(int a = 0, int b = 0) : x(a), y(b) {}
+    friend class Inspector;
+};
+class Inspector {
+public:
+    int sum(Point &amp;p) { return ___; }
+};</code></pre>
+<ul class="options"><li class="option">p.x + p.y</li><li class="option">p.x - p.y</li><li class="option">x + y</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильный ответ: <b>p.x + p.y</b>. Inspector объявлен другом Point, поэтому его методы могут обращаться к закрытым полям x и y.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 3 · Уровень 3</span><span class="number">Вопрос 4</span></div>
+<h3 class="question">Оператор присваивания освобождает старую память, но не проверяет самоприсваивание. Что произойдёт при A = A?</h3>
+
+<ul class="options"><li class="option">Указатель внутри параметра станет висячим</li><li class="option">Копирование будет выполняться из уже освобождённой памяти</li><li class="option">Возможны мусорные данные или аварийное завершение</li><li class="option">Оператор присваивания вызовется дважды</li><li class="option">Компилятор автоматически добавит проверку</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильные ответы: <b>копирование будет выполняться из уже освобождённой памяти</b> и <b>возможны мусорные данные или аварийное завершение</b>. При A = A объект сначала освобождает собственную память, а затем пытается копировать данные из неё же. Это неопределённое поведение. Защита: if (this == &p) return *this;</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 5 · Уровень 3</span><span class="number">Вопрос 5</span></div>
+<h3 class="question">Какой символ вставить, чтобы функция принимала фигуру по ссылке и не срезала производный объект?</h3>
+<pre class="code"><code>class Figure {
+public:
+    virtual void draw() const { cout &lt;&lt; &quot;Figure &quot;; }
+    virtual ~Figure() {}
+};
+class Square : public Figure {
+public:
+    void draw() const { cout &lt;&lt; &quot;Square &quot;; }
+};
+void show(const Figure___ f) { f.draw(); }
+int main() { Square s; show(s); }</code></pre>
+<ul class="options"><li class="option">&amp;</li><li class="option">*</li><li class="option">без символа</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильный ответ: <b>&</b>. Получится const Figure& f. Ссылка сохраняет динамический тип объекта и полиморфизм. Передача по значению вызвала бы срезку объекта.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 2 · Уровень 2</span><span class="number">Вопрос 6</span></div>
+<h3 class="question">Что выведет программа после двух вызовов inc()?</h3>
+<pre class="code"><code>class Values {
+    const int value;
+    int copies;
+public:
+    Values(int v) : value(v), copies(0) {}
+    void inc() { ++copies; }
+    int get() const { return value + copies; }
+};
+int main() {
+    Values v(7);
+    v.inc(); v.inc();
+    cout &lt;&lt; v.get();
+}</code></pre>
+<ul class="options"><li class="option">8</li><li class="option">7</li><li class="option">Ошибка компиляции</li><li class="option">9</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильный ответ: <b>9</b>. value = 7, copies после двух вызовов inc() равен 2. Метод get() возвращает 7 + 2.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 7 · Уровень 3</span><span class="number">Вопрос 7</span></div>
+<h3 class="question">Какие утверждения о шаблоне Vector&lt;X, n&gt; верны?</h3>
+<pre class="code"><code>template &lt;class X, int n&gt;
+class Vector {
+    X *coord;
+    int current;
+public:
+    Vector() { coord = new X[n]; current = 0; }
+    ~Vector() { delete[] coord; }
+    void newCoord(X x) { coord[current++] = x; }
+};</code></pre>
+<ul class="options"><li class="option">Vector&lt;int,20&gt; и Vector&lt;int,30&gt; — один тип</li><li class="option">n можно использовать в new X[n]</li><li class="option">Размер из конструктора тоже часть типа</li><li class="option">n должен быть известен при компиляции</li><li class="option">Vector&lt;int,20&gt; и Vector&lt;int,30&gt; — разные типы</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильные ответы: <b>n можно использовать в new X[n]</b>, <b>n должен быть известен при компиляции</b>, <b>Vector&lt;int,20&gt; и Vector&lt;int,30&gt; — разные типы</b>. Значение n — нетиповой параметр шаблона и является частью типа.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 2 · Уровень 2</span><span class="number">Вопрос 8</span></div>
+<h3 class="question">Что выведет программа с константным членом класса?</h3>
+<pre class="code"><code>class Tag {
+    const int code;
+    int extra;
+public:
+    Tag(int c, int e) : code(c), extra(e) {}
+    int total() const { return code + extra; }
+};
+int main() {
+    Tag a(10, 4), b(2, 2);
+    cout &lt;&lt; a.total() &lt;&lt; &quot; &quot; &lt;&lt; b.total();
+}</code></pre>
+<ul class="options"><li class="option">14 14</li><li class="option">14 4</li><li class="option">0 0</li><li class="option">4 14</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильный ответ: <b>14 4</b>. Для объекта a: 10 + 4 = 14; для b: 2 + 2 = 4. const-поле инициализируется в списке инициализации.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 4 · Уровень 2</span><span class="number">Вопрос 9</span></div>
+<h3 class="question">Производный объект передаётся в функцию с параметром базового класса по значению. Что выведет программа?</h3>
+<pre class="code"><code>class Point {
+protected:
+    int X, Y;
+public:
+    Point(int x=0,int y=0) { X=x; Y=y; }
+    int GetX(){return X;}
+    int GetY(){return Y;}
+};
+class Circle : public Point {
+    int Radius;
+public:
+    Circle(int x,int y,int r):Point(x,y){Radius=r;}
+};
+void Print(Point p) { cout &lt;&lt; p.GetX() &lt;&lt; &quot; &quot; &lt;&lt; p.GetY(); }
+int main() { Circle c(5,6,7); Print(c); }</code></pre>
+<ul class="options"><li class="option">7</li><li class="option">5 6</li><li class="option">5 6 7</li><li class="option">Ошибка компиляции</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильный ответ: <b>5 6</b>. При передаче по значению происходит срезка: копируется только базовая часть Point (X=5, Y=6), поле Radius не попадает в параметр.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 3 · Уровень 3</span><span class="number">Вопрос 10</span></div>
+<h3 class="question">Что доступно через указатель Parent* p = &amp;child?</h3>
+<pre class="code"><code>class Parent {
+protected:
+    int m_value;
+public:
+    const char* getName(){return &quot;Parent&quot;;}
+    int getValue(){return m_value;}
+};
+class Child : public Parent {
+public:
+    const char* getName(){return &quot;Child&quot;;}
+    int getValueDoubled(){return m_value*2;}
+};
+int main() {
+    Child child, other;
+    Parent* p = &amp;child;
+    p = &amp;other;
+}</code></pre>
+<ul class="options"><li class="option">Обратиться к p-&gt;m_value</li><li class="option">Вызвать p-&gt;getName()</li><li class="option">Присвоить p адрес другого Child</li><li class="option">Вызвать p-&gt;getValueDoubled()</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильные ответы: <b>вызвать p-&gt;getName()</b> и <b>присвоить p адрес другого объекта Child</b>. Через Parent* доступны только открытые члены Parent. Поле protected нельзя читать извне, а метод производного класса не виден через указатель базового типа. getName() не virtual, поэтому вызовется Parent::getName().</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 3 · Уровень 2</span><span class="number">Вопрос 11</span></div>
+<h3 class="question">Что выведет программа с конструктором копирования и возвратом объекта?</h3>
+<pre class="code"><code>class Probe {
+public:
+    Probe() { cout &lt;&lt; &quot;def &quot;; }
+    Probe(const Probe&amp;) { cout &lt;&lt; &quot;copy &quot;; }
+};
+Probe make() {
+    Probe p;
+    return p;
+}
+int main() { Probe a = make(); }</code></pre>
+<ul class="options"><li class="option">def copy</li><li class="option">def</li><li class="option">copy</li><li class="option">def copy copy</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Точный ответ зависит от оптимизации NRVO. <b>Гарантированно печатается def</b>; при применении NRVO копирование не вызывается, без NRVO дополнительно будет copy. Поэтому исходный вопрос без уточнения условий компиляции не имеет единственного ответа.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 5 · Уровень 3</span><span class="number">Вопрос 12</span></div>
+<h3 class="question">Что выведет программа, если dynamic_cast ссылки завершится неудачей?</h3>
+<pre class="code"><code>class Animal {
+public:
+    virtual void sound() {}
+    virtual ~Animal() {}
+};
+class Cat : public Animal {};
+class Dog : public Animal {};
+int main() {
+    Animal* a = new Dog;
+    try {
+        Cat&amp; c = dynamic_cast&lt;Cat&amp;&gt;(*a);
+        c.sound();
+    } catch (const bad_cast&amp;) {
+        cout &lt;&lt; &quot;bad_cast&quot; &lt;&lt; endl;
+    }
+    delete a;
+}</code></pre>
+<ul class="options"><li class="option">bad_cast</li><li class="option">Ошибка компиляции</li><li class="option">Meow</li><li class="option">Woof</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильный ответ: <b>bad_cast</b>. Фактический объект — Dog, поэтому привести его к Cat& нельзя. Неудачный dynamic_cast для ссылки выбрасывает std::bad_cast.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 2 · Уровень 3</span><span class="number">Вопрос 13</span></div>
+<h3 class="question">Что выведет программа с объектом Engine внутри Car?</h3>
+<pre class="code"><code>class Engine {
+    int power;
+public:
+    Engine(int p):power(p){cout&lt;&lt;&quot;E&quot;&lt;&lt;power;}
+    ~Engine(){cout&lt;&lt;&quot;~E&quot;&lt;&lt;power;}
+};
+class Car {
+    Engine e;
+    int speed;
+public:
+    Car(int p,int s):e(p),speed(s){cout&lt;&lt;&quot;C&quot;&lt;&lt;speed;}
+    ~Car(){cout&lt;&lt;&quot;~C&quot;&lt;&lt;speed;}
+};
+int main(){ Car c(120,60); cout&lt;&lt;&quot;|&quot;; }</code></pre>
+<ul class="options"><li class="option">C60E120|~E120~C60</li><li class="option">E120C60|~E120~C60</li><li class="option">E120C60|~C60</li><li class="option">E120C60|~C60~E120</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильный ответ: <b>E120C60|~C60~E120</b>. Сначала конструируется поле Engine, затем выполняется тело конструктора Car. При уничтожении порядок обратный: сначала деструктор Car, затем поле Engine.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 4 · Уровень 1</span><span class="number">Вопрос 14</span></div>
+<h3 class="question">Вставьте имя базового класса в список инициализации производного класса.</h3>
+<pre class="code"><code>class Base {
+protected:
+    int a;
+public:
+    Base(int x):a(x){}
+};
+class Derived : public Base {
+public:
+    Derived(int x):___(x){}
+};</code></pre>
+<ul class="options"><li class="option">Base</li><li class="option">Derived</li><li class="option">public</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильный ответ: <b>Base</b>. Запись Derived(int x) : Base(x) вызывает конструктор базового класса.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 7 · Уровень 3</span><span class="number">Вопрос 15</span></div>
+<h3 class="question">Что выведет программа с шаблонным классом Trio?</h3>
+<pre class="code"><code>template &lt;class X&gt;
+class Pair {
+protected:
+    X a,b;
+public:
+    Pair(X x1,X x2):a(x1),b(x2){}
+    X Max(){return a&gt;b?a:b;}
+    int isEqual(){return a==b?1:0;}
+};
+template &lt;class X&gt;
+class Trio:public Pair&lt;X&gt; {
+    X c;
+public:
+    Trio(X x1,X x2,X x3):Pair&lt;X&gt;(x1,x2),c(x3){}
+    X third(){return c;}
+    X Max3(){
+        X m=Pair&lt;X&gt;::Max();
+        return m&lt;c?c:m;
+    }
+};
+int main(){
+    Trio&lt;int&gt; t(5,5,9);
+    cout&lt;&lt;t.Max()&lt;&lt;endl&lt;&lt;t.third()&lt;&lt;endl;
+    cout&lt;&lt;t.isEqual()&lt;&lt;endl&lt;&lt;t.Max3()&lt;&lt;endl;
+}</code></pre>
+<ul class="options"><li class="option">5909</li><li class="option">5919</li><li class="option">9919</li><li class="option">5519</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильный ответ: <b>5 9 1 9</b> (слитно: 5919). Max() = 5; third() = 9; isEqual() = 1; Max3() = 9.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 6 · Уровень 2</span><span class="number">Вопрос 16</span></div>
+<h3 class="question">Как называется оператор унарного минуса?</h3>
+<pre class="code"><code>class Num {
+    int v;
+public:
+    Num(int x=0):v(x){}
+    friend Num ___(const Num &amp;a) {
+        return Num(-a.v);
+    }
+};</code></pre>
+<ul class="options"><li class="option">operator-</li><li class="option">operator--</li><li class="option">operator*</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильный ответ: <b>operator-</b>. Унарный минус перегружается как friend Num operator-(const Num& a).</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 8 · Уровень 2</span><span class="number">Вопрос 17</span></div>
+<h3 class="question">Что выведут функции printArray и sum для двух массивов?</h3>
+<pre class="code"><code>void printArray(int a[],int n){
+    for(int i=0;i&lt;n;++i) cout&lt;&lt;a[i];
+    cout&lt;&lt;&quot; &quot;;
+}
+int sum(int a[],int n){
+    int s=0;
+    for(int i=0;i&lt;n;++i) s+=a[i];
+    return s;
+}
+int main(){
+    int a[3]={1,2,3}, b[2]={10,20};
+    printArray(a,3); printArray(b,2);
+    cout&lt;&lt;sum(a,3)&lt;&lt;&quot; &quot;&lt;&lt;sum(b,2);
+}</code></pre>
+<ul class="options"><li class="option">123 1020 6 20</li><li class="option">123 1020 6 30</li><li class="option">123 1020 10 20</li><li class="option">1231020 6 30</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильный ответ: <b>123 1020 6 30</b>. Массивы печатаются как 123 и 1020; суммы равны 6 и 30.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 3 · Уровень 3</span><span class="number">Вопрос 18</span></div>
+<h3 class="question">Что выведет программа после создания и разрушения вложенного объекта Account?</h3>
+<pre class="code"><code>class Account {
+    static int total;
+public:
+    Account(){++total;}
+    ~Account(){--total;}
+    static int count(){return total;}
+};
+int Account::total=0;
+int main(){
+    Account a,b;
+    { Account c; }
+    cout&lt;&lt;Account::count();
+}</code></pre>
+<ul class="options"><li class="option">1</li><li class="option">2</li><li class="option">0</li><li class="option">3</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильный ответ: <b>2</b>. После создания a и b счётчик равен 2. В блоке он становится 3, а при выходе c уничтожается и счётчик снова равен 2.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 6 · Уровень 2</span><span class="number">Вопрос 19</span></div>
+<h3 class="question">Какое имя функции передать в Apply как указатель на функцию?</h3>
+<pre class="code"><code>int square(int x){return x*x;}
+void Apply(int* a,int n,int(*f)(int)){
+    for(int i=0;i&lt;n;++i) a[i]=f(a[i]);
+}
+int main(){
+    int a[3]={1,2,3};
+    Apply(a,3,___);
+    cout&lt;&lt;a[2];
+}</code></pre>
+<ul class="options"><li class="option">square</li><li class="option">square()</li><li class="option">&amp;a</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильный ответ: <b>square</b> (можно также &amp;square). Имя функции без скобок преобразуется в указатель на функцию.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 8 · Уровень 2</span><span class="number">Вопрос 20</span></div>
+<h3 class="question">Что выведет reduce при сложении, умножении и поиске максимума?</h3>
+<pre class="code"><code>typedef int (*Operation)(int,int);
+int add(int a,int b){return a+b;}
+int mul(int a,int b){return a*b;}
+int maxv(int a,int b){return a&gt;b?a:b;}
+int reduce(int a[],int n,int start,Operation op){
+    int r=start;
+    for(int i=0;i&lt;n;++i) r=op(r,a[i]);
+    return r;
+}
+int main(){
+    int a[4]={2,3,4,5};
+    cout&lt;&lt;reduce(a,4,0,add)&lt;&lt;&quot; &quot;;
+    cout&lt;&lt;reduce(a,4,1,mul)&lt;&lt;&quot; &quot;;
+    cout&lt;&lt;reduce(a,4,0,maxv);
+}</code></pre>
+<ul class="options"><li class="option">14 120 5</li><li class="option">6 7 250</li><li class="option">Ошибка компиляции</li><li class="option">14 24 5</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильный ответ: <b>14 120 5</b>. Сумма: 0+2+3+4+5=14; произведение: 1·2·3·4·5=120; максимум при начальном 0 равен 5. В исходном наборе вариантов правильного ответа не было — это исправлено.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 4 · Уровень 2</span><span class="number">Вопрос 21</span></div>
+<h3 class="question">Какой модификатор доступа нужен, чтобы balance был закрыт от внешнего кода?</h3>
+<pre class="code"><code>class Account {
+___:
+    int balance;
+public:
+    Account():balance(0){}
+    int GetBalance(){return balance;}
+};</code></pre>
+<ul class="options"><li class="option">private</li><li class="option">protected</li><li class="option">public</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильный ответ: <b>private</b>. К полю имеют доступ методы класса и дружественные функции/классы. В class закрытый доступ установлен по умолчанию.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 4 · Уровень 3</span><span class="number">Вопрос 22</span></div>
+<h3 class="question">Что выведет программа: изменение базовой части по значению и через указатель?</h3>
+<pre class="code"><code>class Point {
+protected:
+    int X,Y;
+public:
+    Point(int x=0,int y=0):X(x),Y(y){}
+    int GetX(){return X;} int GetY(){return Y;}
+    void MoveTo(int x,int y){X=x;Y=y;}
+};
+class Circle:public Point {
+    int Radius;
+public:
+    Circle(int x,int y,int r):Point(x,y),Radius(r){}
+};
+void ByValue(Point p){p.MoveTo(90,90);}
+void ByPointer(Point* p){p-&gt;MoveTo(60,60);}
+int main(){
+    Circle c(3,4,0);
+    ByValue(c);
+    cout&lt;&lt;c.GetX()&lt;&lt;&quot; &quot;&lt;&lt;c.GetY()&lt;&lt;&quot; / &quot;;
+    ByPointer(&amp;c);
+    cout&lt;&lt;c.GetX()&lt;&lt;&quot; &quot;&lt;&lt;c.GetY();
+}</code></pre>
+<ul class="options"><li class="option">3 4 / 60 60</li><li class="option">90 90 / 60 60</li><li class="option">3 4 / 3 4</li><li class="option">60 60 / 60 60</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильный ответ: <b>3 4 / 60 60</b>. ByValue изменяет копию базовой части, оригинал не меняется. ByPointer получает адрес исходного объекта и меняет его координаты.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 4 · Уровень 2</span><span class="number">Вопрос 23</span></div>
+<h3 class="question">Что выведет программа после копирования Circle в отдельный объект Point?</h3>
+<pre class="code"><code>class Point {
+protected:
+    int X,Y;
+public:
+    Point(int x=0,int y=0):X(x),Y(y){}
+    int GetX(){return X;} int GetY(){return Y;}
+    void SetY(int y){Y=y;}
+};
+class Circle:public Point {
+    int Radius;
+public:
+    Circle(int x,int y,int r):Point(x,y),Radius(r){}
+    int GetR(){return Radius;}
+};
+int main(){
+    Circle c(5,6,7);
+    Point p=c;
+    p.SetY(99);
+    cout&lt;&lt;p.GetX()&lt;&lt;&quot; &quot;&lt;&lt;p.GetY()&lt;&lt;&quot; / &quot;;
+    cout&lt;&lt;c.GetX()&lt;&lt;&quot; &quot;&lt;&lt;c.GetY()&lt;&lt;&quot; &quot;&lt;&lt;c.GetR();
+}</code></pre>
+<ul class="options"><li class="option">5 6 / 5 6 7</li><li class="option">5 99 / 5 6 7</li><li class="option">5 99 / 5 99 7</li><li class="option">Ошибка компиляции</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильный ответ: <b>5 99 / 5 6 7</b>. Point p = c создаёт отдельный базовый объект. Изменение p не влияет на c.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 5 · Уровень 2</span><span class="number">Вопрос 24</span></div>
+<h3 class="question">Как обратиться к виртуальному методу через элемент массива указателей?</h3>
+<pre class="code"><code>class Shape {
+public:
+    virtual void draw() const=0;
+    virtual ~Shape(){}
+};
+class Circle:public Shape { public: void draw() const{cout&lt;&lt;&quot;C&quot;;} };
+class Square:public Shape { public: void draw() const{cout&lt;&lt;&quot;S&quot;;} };
+int main(){
+    Shape* figs[2];
+    Circle c; Square s;
+    figs[0]=&amp;c; figs[1]=&amp;s;
+    for(int i=0;i&lt;2;++i) figs[i]___draw();
+}</code></pre>
+<ul class="options"><li class="option">-&gt;</li><li class="option">.</li><li class="option">::</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильный ответ: <b>-&gt;</b>. figs[i] — указатель, поэтому используется оператор ->: figs[i]-&gt;draw().</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 1 · Уровень 2</span><span class="number">Вопрос 25</span></div>
+<h3 class="question">Какие утверждения об определении статического члена класса верны?</h3>
+
+<ul class="options"><li class="option">int Thing::n = 1; обычно определяют в одном .cpp</li><li class="option">Определение обычного static-члена в заголовке может вызвать множественное определение</li><li class="option">Любой static-член нельзя инициализировать внутри класса</li><li class="option">Для inline static-члена C++17 допускается определение внутри класса</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Верные ответы: <b>1, 2 и 4</b>. Обычный статический член данных объявляют в классе, а определяют в одном .cpp. Начиная с C++17 можно использовать inline static и определить его прямо в классе. Для const/constexpr целочисленных членов есть отдельные правила и нюансы ODR-use.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 5 · Уровень 3</span><span class="number">Вопрос 26</span></div>
+<h3 class="question">Что выведет программа, если друг-класс вызывает закрытый конструктор?</h3>
+<pre class="code"><code>class Secret {
+    int code;
+    Secret(int c):code(c){}
+public:
+    friend class Factory;
+    int Get() const{return code;}
+};
+class Factory {
+public:
+    Secret Make(int c){return Secret(c);}
+};
+int main(){
+    Factory f;
+    Secret s=f.Make(42);
+    cout&lt;&lt;s.Get();
+}</code></pre>
+<ul class="options"><li class="option">Ошибка компиляции: конструктор закрыт</li><li class="option">Неопределённое значение</li><li class="option">42</li><li class="option">0</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильный ответ: <b>42</b>. Factory объявлен другом Secret, поэтому его метод Make имеет доступ к закрытому конструктору.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 6 · Уровень 2</span><span class="number">Вопрос 27</span></div>
+<h3 class="question">Что выведет программа с закрытым полем balance и методами управления?</h3>
+<pre class="code"><code>class Account {
+    int balance;
+public:
+    Account():balance(0){}
+    void put(int x){balance+=x;}
+    bool take(int x){
+        if(x&gt;balance) return false;
+        balance-=x; return true;
+    }
+    int get() const{return balance;}
+};
+int main(){
+    Account a;
+    a.put(50);
+    cout&lt;&lt;a.take(70)&lt;&lt;&quot; &quot;;
+    cout&lt;&lt;a.take(30)&lt;&lt;&quot; &quot;;
+    cout&lt;&lt;a.get();
+}</code></pre>
+<ul class="options"><li class="option">0 1 50</li><li class="option">0 1 20</li><li class="option">1 1 20</li><li class="option">1 0 20</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Правильный ответ: <b>0 1 20</b>. После put баланс 50. take(70) возвращает false и баланс не меняет. take(30) возвращает true, остаток — 20.</div></article>
+</main>
+<div class="footer">ООП C++ · Личная база для подготовки · Ответы можно раскрывать и скрывать</div>
+</div>
+<script>
+const data = {
+"2026": [
+{topic:"Тема 6 · Уровень 3",title:"Что выдаст программа при цепочке вывода двух объектов?",code:`#include <iostream>
+using namespace std;
+class Pair {
+    int a, b;
+public:
+    Pair(int x = 0, int y = 0) : a(x), b(y) {}
+    friend ostream& operator<<(ostream& os, const Pair& p) {
+        os << p.a << ":" << p.b;
+        return os;
+    }
+};
+int main() {
+    Pair p1(1, 2), p2(3, 4);
+    cout << p1 << " " << p2;
+}`,options:["1:2 3:4","3:4 1:2","1:2","1 2 3 4"],answer:"Правильный ответ: <b>1:2 3:4</b>. Оператор &lt;&lt; возвращает ссылку на поток, поэтому можно продолжать цепочку вывода. Сначала печатается p1, затем пробел и p2."},
+{topic:"Тема 7 · Уровень 3",title:"Что выведет программа со статическим счётчиком в шаблоне класса Pair?",code:`template <class X>
+class Pair {
+    X a, b;
+public:
+    static int count;
+    Pair(X x1, X x2) : a(x1), b(x2) { count++; }
+};
+template <class X>
+int Pair<X>::count = 0;
+int main() {
+    Pair<int> p1(1, 2), p2(3, 4);
+    Pair<double> p3(1.5, 2.5);
+    cout << Pair<int>::count << endl;
+    cout << Pair<double>::count << endl;
+    { Pair<int> p4(5, 6); }
+    cout << p1.count << endl;
+    cout << Pair<int>::count << endl;
+}`,options:["2 1 2 2","3 2 3 3","2 1 3 3","3 1 3 3"],answer:"Правильный ответ: <b>2 1 3 3</b>. У каждого типа шаблона свой статический счётчик. Для Pair&lt;int&gt; созданы p1 и p2 — 2; для Pair&lt;double&gt; — 1. После создания p4 счётчик int становится 3. p1.count и Pair&lt;int&gt;::count обращаются к одному счётчику."},
+{topic:"Тема 6 · Уровень 2",title:"Допишите Inspector::sum, который складывает закрытые поля точки благодаря дружбе классов.",code:`class Point {
+    int x, y;
+public:
+    Point(int a = 0, int b = 0) : x(a), y(b) {}
+    friend class Inspector;
+};
+class Inspector {
+public:
+    int sum(Point &p) { return ___; }
+};`,options:["p.x + p.y","p.x - p.y","x + y"],answer:"Правильный ответ: <b>p.x + p.y</b>. Inspector объявлен другом Point, поэтому его методы могут обращаться к закрытым полям x и y."},
+{topic:"Тема 3 · Уровень 3",title:"Оператор присваивания освобождает старую память, но не проверяет самоприсваивание. Что произойдёт при A = A?",code:"",options:["Указатель внутри параметра станет висячим","Копирование будет выполняться из уже освобождённой памяти","Возможны мусорные данные или аварийное завершение","Оператор присваивания вызовется дважды","Компилятор автоматически добавит проверку"],answer:"Правильные ответы: <b>копирование будет выполняться из уже освобождённой памяти</b> и <b>возможны мусорные данные или аварийное завершение</b>. При A = A объект сначала освобождает собственную память, а затем пытается копировать данные из неё же. Это неопределённое поведение. Защита: if (this == &p) return *this;"},
+{topic:"Тема 5 · Уровень 3",title:"Какой символ вставить, чтобы функция принимала фигуру по ссылке и не срезала производный объект?",code:`class Figure {
+public:
+    virtual void draw() const { cout << "Figure "; }
+    virtual ~Figure() {}
+};
+class Square : public Figure {
+public:
+    void draw() const { cout << "Square "; }
+};
+void show(const Figure___ f) { f.draw(); }
+int main() { Square s; show(s); }`,options:["&","*","без символа"],answer:"Правильный ответ: <b>&</b>. Получится const Figure& f. Ссылка сохраняет динамический тип объекта и полиморфизм. Передача по значению вызвала бы срезку объекта."},
+{topic:"Тема 2 · Уровень 2",title:"Что выведет программа после двух вызовов inc()?",code:`class Values {
+    const int value;
+    int copies;
+public:
+    Values(int v) : value(v), copies(0) {}
+    void inc() { ++copies; }
+    int get() const { return value + copies; }
+};
+int main() {
+    Values v(7);
+    v.inc(); v.inc();
+    cout << v.get();
+}`,options:["8","7","Ошибка компиляции","9"],answer:"Правильный ответ: <b>9</b>. value = 7, copies после двух вызовов inc() равен 2. Метод get() возвращает 7 + 2."},
+{topic:"Тема 7 · Уровень 3",title:"Какие утверждения о шаблоне Vector<X, n> верны?",code:`template <class X, int n>
+class Vector {
+    X *coord;
+    int current;
+public:
+    Vector() { coord = new X[n]; current = 0; }
+    ~Vector() { delete[] coord; }
+    void newCoord(X x) { coord[current++] = x; }
+};`,options:["Vector<int,20> и Vector<int,30> — один тип","n можно использовать в new X[n]","Размер из конструктора тоже часть типа","n должен быть известен при компиляции","Vector<int,20> и Vector<int,30> — разные типы"],answer:"Правильные ответы: <b>n можно использовать в new X[n]</b>, <b>n должен быть известен при компиляции</b>, <b>Vector&lt;int,20&gt; и Vector&lt;int,30&gt; — разные типы</b>. Значение n — нетиповой параметр шаблона и является частью типа."},
+{topic:"Тема 2 · Уровень 2",title:"Что выведет программа с константным членом класса?",code:`class Tag {
+    const int code;
+    int extra;
+public:
+    Tag(int c, int e) : code(c), extra(e) {}
+    int total() const { return code + extra; }
+};
+int main() {
+    Tag a(10, 4), b(2, 2);
+    cout << a.total() << " " << b.total();
+}`,options:["14 14","14 4","0 0","4 14"],answer:"Правильный ответ: <b>14 4</b>. Для объекта a: 10 + 4 = 14; для b: 2 + 2 = 4. const-поле инициализируется в списке инициализации."},
+{topic:"Тема 4 · Уровень 2",title:"Производный объект передаётся в функцию с параметром базового класса по значению. Что выведет программа?",code:`class Point {
+protected:
+    int X, Y;
+public:
+    Point(int x=0,int y=0) { X=x; Y=y; }
+    int GetX(){return X;}
+    int GetY(){return Y;}
+};
+class Circle : public Point {
+    int Radius;
+public:
+    Circle(int x,int y,int r):Point(x,y){Radius=r;}
+};
+void Print(Point p) { cout << p.GetX() << " " << p.GetY(); }
+int main() { Circle c(5,6,7); Print(c); }`,options:["7","5 6","5 6 7","Ошибка компиляции"],answer:"Правильный ответ: <b>5 6</b>. При передаче по значению происходит срезка: копируется только базовая часть Point (X=5, Y=6), поле Radius не попадает в параметр."},
+{topic:"Тема 3 · Уровень 3",title:"Что доступно через указатель Parent* p = &child?",code:`class Parent {
+protected:
+    int m_value;
+public:
+    const char* getName(){return "Parent";}
+    int getValue(){return m_value;}
+};
+class Child : public Parent {
+public:
+    const char* getName(){return "Child";}
+    int getValueDoubled(){return m_value*2;}
+};
+int main() {
+    Child child, other;
+    Parent* p = &child;
+    p = &other;
+}`,options:["Обратиться к p->m_value","Вызвать p->getName()","Присвоить p адрес другого Child","Вызвать p->getValueDoubled()"],answer:"Правильные ответы: <b>вызвать p-&gt;getName()</b> и <b>присвоить p адрес другого объекта Child</b>. Через Parent* доступны только открытые члены Parent. Поле protected нельзя читать извне, а метод производного класса не виден через указатель базового типа. getName() не virtual, поэтому вызовется Parent::getName()."},
+{topic:"Тема 3 · Уровень 2",title:"Что выведет программа с конструктором копирования и возвратом объекта?",code:`class Probe {
+public:
+    Probe() { cout << "def "; }
+    Probe(const Probe&) { cout << "copy "; }
+};
+Probe make() {
+    Probe p;
+    return p;
+}
+int main() { Probe a = make(); }`,options:["def copy","def","copy","def copy copy"],answer:"Точный ответ зависит от оптимизации NRVO. <b>Гарантированно печатается def</b>; при применении NRVO копирование не вызывается, без NRVO дополнительно будет copy. Поэтому исходный вопрос без уточнения условий компиляции не имеет единственного ответа."},
+{topic:"Тема 5 · Уровень 3",title:"Что выведет программа, если dynamic_cast ссылки завершится неудачей?",code:`class Animal {
+public:
+    virtual void sound() {}
+    virtual ~Animal() {}
+};
+class Cat : public Animal {};
+class Dog : public Animal {};
+int main() {
+    Animal* a = new Dog;
+    try {
+        Cat& c = dynamic_cast<Cat&>(*a);
+        c.sound();
+    } catch (const bad_cast&) {
+        cout << "bad_cast" << endl;
+    }
+    delete a;
+}`,options:["bad_cast","Ошибка компиляции","Meow","Woof"],answer:"Правильный ответ: <b>bad_cast</b>. Фактический объект — Dog, поэтому привести его к Cat& нельзя. Неудачный dynamic_cast для ссылки выбрасывает std::bad_cast."},
+{topic:"Тема 2 · Уровень 3",title:"Что выведет программа с объектом Engine внутри Car?",code:`class Engine {
+    int power;
+public:
+    Engine(int p):power(p){cout<<"E"<<power;}
+    ~Engine(){cout<<"~E"<<power;}
+};
+class Car {
+    Engine e;
+    int speed;
+public:
+    Car(int p,int s):e(p),speed(s){cout<<"C"<<speed;}
+    ~Car(){cout<<"~C"<<speed;}
+};
+int main(){ Car c(120,60); cout<<"|"; }`,options:["C60E120|~E120~C60","E120C60|~E120~C60","E120C60|~C60","E120C60|~C60~E120"],answer:"Правильный ответ: <b>E120C60|~C60~E120</b>. Сначала конструируется поле Engine, затем выполняется тело конструктора Car. При уничтожении порядок обратный: сначала деструктор Car, затем поле Engine."},
+{topic:"Тема 4 · Уровень 1",title:"Вставьте имя базового класса в список инициализации производного класса.",code:`class Base {
+protected:
+    int a;
+public:
+    Base(int x):a(x){}
+};
+class Derived : public Base {
+public:
+    Derived(int x):___(x){}
+};`,options:["Base","Derived","public"],answer:"Правильный ответ: <b>Base</b>. Запись Derived(int x) : Base(x) вызывает конструктор базового класса."},
+{topic:"Тема 7 · Уровень 3",title:"Что выведет программа с шаблонным классом Trio?",code:`template <class X>
+class Pair {
+protected:
+    X a,b;
+public:
+    Pair(X x1,X x2):a(x1),b(x2){}
+    X Max(){return a>b?a:b;}
+    int isEqual(){return a==b?1:0;}
+};
+template <class X>
+class Trio:public Pair<X> {
+    X c;
+public:
+    Trio(X x1,X x2,X x3):Pair<X>(x1,x2),c(x3){}
+    X third(){return c;}
+    X Max3(){
+        X m=Pair<X>::Max();
+        return m<c?c:m;
+    }
+};
+int main(){
+    Trio<int> t(5,5,9);
+    cout<<t.Max()<<endl<<t.third()<<endl;
+    cout<<t.isEqual()<<endl<<t.Max3()<<endl;
+}`,options:["5909","5919","9919","5519"],answer:"Правильный ответ: <b>5 9 1 9</b> (слитно: 5919). Max() = 5; third() = 9; isEqual() = 1; Max3() = 9."},
+{topic:"Тема 6 · Уровень 2",title:"Как называется оператор унарного минуса?",code:`class Num {
+    int v;
+public:
+    Num(int x=0):v(x){}
+    friend Num ___(const Num &a) {
+        return Num(-a.v);
+    }
+};`,options:["operator-","operator--","operator*"],answer:"Правильный ответ: <b>operator-</b>. Унарный минус перегружается как friend Num operator-(const Num& a)."},
+{topic:"Тема 8 · Уровень 2",title:"Что выведут функции printArray и sum для двух массивов?",code:`void printArray(int a[],int n){
+    for(int i=0;i<n;++i) cout<<a[i];
+    cout<<" ";
+}
+int sum(int a[],int n){
+    int s=0;
+    for(int i=0;i<n;++i) s+=a[i];
+    return s;
+}
+int main(){
+    int a[3]={1,2,3}, b[2]={10,20};
+    printArray(a,3); printArray(b,2);
+    cout<<sum(a,3)<<" "<<sum(b,2);
+}`,options:["123 1020 6 20","123 1020 6 30","123 1020 10 20","1231020 6 30"],answer:"Правильный ответ: <b>123 1020 6 30</b>. Массивы печатаются как 123 и 1020; суммы равны 6 и 30."},
+{topic:"Тема 3 · Уровень 3",title:"Что выведет программа после создания и разрушения вложенного объекта Account?",code:`class Account {
+    static int total;
+public:
+    Account(){++total;}
+    ~Account(){--total;}
+    static int count(){return total;}
+};
+int Account::total=0;
+int main(){
+    Account a,b;
+    { Account c; }
+    cout<<Account::count();
+}`,options:["1","2","0","3"],answer:"Правильный ответ: <b>2</b>. После создания a и b счётчик равен 2. В блоке он становится 3, а при выходе c уничтожается и счётчик снова равен 2."},
+{topic:"Тема 6 · Уровень 2",title:"Какое имя функции передать в Apply как указатель на функцию?",code:`int square(int x){return x*x;}
+void Apply(int* a,int n,int(*f)(int)){
+    for(int i=0;i<n;++i) a[i]=f(a[i]);
+}
+int main(){
+    int a[3]={1,2,3};
+    Apply(a,3,___);
+    cout<<a[2];
+}`,options:["square","square()","&a"],answer:"Правильный ответ: <b>square</b> (можно также &amp;square). Имя функции без скобок преобразуется в указатель на функцию."},
+{topic:"Тема 8 · Уровень 2",title:"Что выведет reduce при сложении, умножении и поиске максимума?",code:`typedef int (*Operation)(int,int);
+int add(int a,int b){return a+b;}
+int mul(int a,int b){return a*b;}
+int maxv(int a,int b){return a>b?a:b;}
+int reduce(int a[],int n,int start,Operation op){
+    int r=start;
+    for(int i=0;i<n;++i) r=op(r,a[i]);
+    return r;
+}
+int main(){
+    int a[4]={2,3,4,5};
+    cout<<reduce(a,4,0,add)<<" ";
+    cout<<reduce(a,4,1,mul)<<" ";
+    cout<<reduce(a,4,0,maxv);
+}`,options:["14 120 5","6 7 250","Ошибка компиляции","14 24 5"],answer:"Правильный ответ: <b>14 120 5</b>. Сумма: 0+2+3+4+5=14; произведение: 1·2·3·4·5=120; максимум при начальном 0 равен 5. В исходном наборе вариантов правильного ответа не было — это исправлено."},
+{topic:"Тема 4 · Уровень 2",title:"Какой модификатор доступа нужен, чтобы balance был закрыт от внешнего кода?",code:`class Account {
+___:
+    int balance;
+public:
+    Account():balance(0){}
+    int GetBalance(){return balance;}
+};`,options:["private","protected","public"],answer:"Правильный ответ: <b>private</b>. К полю имеют доступ методы класса и дружественные функции/классы. В class закрытый доступ установлен по умолчанию."},
+{topic:"Тема 4 · Уровень 3",title:"Что выведет программа: изменение базовой части по значению и через указатель?",code:`class Point {
+protected:
+    int X,Y;
+public:
+    Point(int x=0,int y=0):X(x),Y(y){}
+    int GetX(){return X;} int GetY(){return Y;}
+    void MoveTo(int x,int y){X=x;Y=y;}
+};
+class Circle:public Point {
+    int Radius;
+public:
+    Circle(int x,int y,int r):Point(x,y),Radius(r){}
+};
+void ByValue(Point p){p.MoveTo(90,90);}
+void ByPointer(Point* p){p->MoveTo(60,60);}
+int main(){
+    Circle c(3,4,0);
+    ByValue(c);
+    cout<<c.GetX()<<" "<<c.GetY()<<" / ";
+    ByPointer(&c);
+    cout<<c.GetX()<<" "<<c.GetY();
+}`,options:["3 4 / 60 60","90 90 / 60 60","3 4 / 3 4","60 60 / 60 60"],answer:"Правильный ответ: <b>3 4 / 60 60</b>. ByValue изменяет копию базовой части, оригинал не меняется. ByPointer получает адрес исходного объекта и меняет его координаты."},
+{topic:"Тема 4 · Уровень 2",title:"Что выведет программа после копирования Circle в отдельный объект Point?",code:`class Point {
+protected:
+    int X,Y;
+public:
+    Point(int x=0,int y=0):X(x),Y(y){}
+    int GetX(){return X;} int GetY(){return Y;}
+    void SetY(int y){Y=y;}
+};
+class Circle:public Point {
+    int Radius;
+public:
+    Circle(int x,int y,int r):Point(x,y),Radius(r){}
+    int GetR(){return Radius;}
+};
+int main(){
+    Circle c(5,6,7);
+    Point p=c;
+    p.SetY(99);
+    cout<<p.GetX()<<" "<<p.GetY()<<" / ";
+    cout<<c.GetX()<<" "<<c.GetY()<<" "<<c.GetR();
+}`,options:["5 6 / 5 6 7","5 99 / 5 6 7","5 99 / 5 99 7","Ошибка компиляции"],answer:"Правильный ответ: <b>5 99 / 5 6 7</b>. Point p = c создаёт отдельный базовый объект. Изменение p не влияет на c."},
+{topic:"Тема 5 · Уровень 2",title:"Как обратиться к виртуальному методу через элемент массива указателей?",code:`class Shape {
+public:
+    virtual void draw() const=0;
+    virtual ~Shape(){}
+};
+class Circle:public Shape { public: void draw() const{cout<<"C";} };
+class Square:public Shape { public: void draw() const{cout<<"S";} };
+int main(){
+    Shape* figs[2];
+    Circle c; Square s;
+    figs[0]=&c; figs[1]=&s;
+    for(int i=0;i<2;++i) figs[i]___draw();
+}`,options:["->",".","::"],answer:"Правильный ответ: <b>-&gt;</b>. figs[i] — указатель, поэтому используется оператор ->: figs[i]-&gt;draw()."},
+{topic:"Тема 1 · Уровень 2",title:"Какие утверждения об определении статического члена класса верны?",code:"",options:["int Thing::n = 1; обычно определяют в одном .cpp","Определение обычного static-члена в заголовке может вызвать множественное определение","Любой static-член нельзя инициализировать внутри класса","Для inline static-члена C++17 допускается определение внутри класса"],answer:"Верные ответы: <b>1, 2 и 4</b>. Обычный статический член данных объявляют в классе, а определяют в одном .cpp. Начиная с C++17 можно использовать inline static и определить его прямо в классе. Для const/constexpr целочисленных членов есть отдельные правила и нюансы ODR-use."},
+{topic:"Тема 5 · Уровень 3",title:"Что выведет программа, если друг-класс вызывает закрытый конструктор?",code:`class Secret {
+    int code;
+    Secret(int c):code(c){}
+public:
+    friend class Factory;
+    int Get() const{return code;}
+};
+class Factory {
+public:
+    Secret Make(int c){return Secret(c);}
+};
+int main(){
+    Factory f;
+    Secret s=f.Make(42);
+    cout<<s.Get();
+}`,options:["Ошибка компиляции: конструктор закрыт","Неопределённое значение","42","0"],answer:"Правильный ответ: <b>42</b>. Factory объявлен другом Secret, поэтому его метод Make имеет доступ к закрытому конструктору."},
+{topic:"Тема 6 · Уровень 2",title:"Что выведет программа с закрытым полем balance и методами управления?",code:`class Account {
+    int balance;
+public:
+    Account():balance(0){}
+    void put(int x){balance+=x;}
+    bool take(int x){
+        if(x>balance) return false;
+        balance-=x; return true;
+    }
+    int get() const{return balance;}
+};
+int main(){
+    Account a;
+    a.put(50);
+    cout<<a.take(70)<<" ";
+    cout<<a.take(30)<<" ";
+    cout<<a.get();
+}`,options:["0 1 50","0 1 20","1 1 20","1 0 20"],answer:"Правильный ответ: <b>0 1 20</b>. После put баланс 50. take(70) возвращает false и баланс не меняет. take(30) возвращает true, остаток — 20."}
+],
+"2025": [
+{"topic": "2025 · Шаблоны и наследование", "title": "Дан класс с полями int n; int **arr, где arr — двумерный массив n×n. Напишите конструктор, который принимает размерность и исходную матрицу и создаёт собственную копию.", "code": "class Matrix {\n    int n;\n    int **arr;\npublic:\n    // конструктор\n};", "options": [], "answer": "<pre class=\"code\" style=\"margin:0\">Matrix(int _n, int** _arr) : n(_n) {\n    arr = new int*[n];\n    for (int i = 0; i < n; ++i) {\n        arr[i] = new int[n];\n        for (int j = 0; j < n; ++j)\n            arr[i][j] = _arr[i][j];\n    }\n}</pre>Это глубокое копирование: выделяется память под строки и копируется каждый элемент. В полноценном классе также нужны деструктор, конструктор копирования и operator=."},
+{"topic": "2025 · Наследование", "title": "Какие из присваиваний допустимы?", "code": "class A { public: A(int) {} };\nclass B : public A { public: B(int x) : A(x) {} };\nclass C : public B { public: C(int x) : B(x) {} };\nA a(1); B b(2); C c(3);", "options": ["A* p = &b;", "B* p = &a;", "A* p = &c;", "C* p = &b;"], "answer": "Допустимы <b>A* p = &b;</b> и <b>A* p = &c;</b>. Указатель на базовый класс может ссылаться на объект производного класса (upcasting). Обратное присваивание без явного безопасного преобразования недопустимо."},
+{"topic": "2025 · Виртуальные функции", "title": "Что будет выведено?", "code": "class A {\nprotected: int x;\npublic:\n    A(int v=10):x(v){}\n    virtual void plus(){ x+=10; }\n    void print(){ cout<<x<<\" \"; }\n};\nclass B: public A {\npublic:\n    B(int v):A(v){}\n    void plus() override { x+=50; }\n};\nint main(){ A a; B b(20); a.print(); b.print(); A* p=&b; p->plus(); p->print(); }", "options": [], "answer": "<b>10 20 70</b>. Указатель A* указывает на объект B, а plus() виртуальный, поэтому вызывается B::plus(). Метод print() не виртуальный, но он печатает текущее значение x."},
+{"topic": "2025 · Статические члены", "title": "Что будет выведено?", "code": "class MyClass {\n    static int b;\n    int a;\npublic:\n    MyClass(int v):a(v){ b=2*a; }\n    void show(){ cout<<a<<\" \"<<b<<\" \"; }\n};\nint MyClass::b=0;\nint main(){ MyClass obj1(20); MyClass obj2(30); obj1.show(); obj2.show(); }", "options": [], "answer": "<b>20 60 30 60</b>. Поле b общее для всех объектов. После создания obj2 его значение становится 60, поэтому оба вызова show() выводят b=60."},
+{"topic": "2025 · Виртуальные функции", "title": "Что будет выведено?", "code": "class A {\nprotected: int x;\npublic:\n    A(int v=0):x(v){}\n    virtual void plus(){ x+=5; }\n    void print(){ cout<<x<<\" \"; }\n};\nclass B: public A {\npublic:\n    B(int v):A(v){}\n    void plus() override { x*=5; }\n};\nint main(){ A a(30); B b(50); a.print(); b.print(); A* p=&b; p->plus(); p->print(); }", "options": [], "answer": "<b>30 50 250</b>. Виртуальный вызов p->plus() выполняет B::plus(), поэтому 50 умножается на 5."},
+{"topic": "2025 · Наследование полей", "title": "Напишите B::print(), чтобы вывести оба одноимённых поля a — из A и из B.", "code": "class A {\nprotected: int a;\npublic: A(int x):a(x){}\n};\nclass B: public A {\n    int a;\npublic:\n    B(int x,int y):A(x),a(y){}\n    // print()\n};", "options": [], "answer": "<pre class=\"code\" style=\"margin:0\">void print() {\n    cout << A::a << \" \" << a << endl;\n}</pre>A::a обозначает унаследованное поле базового класса, а просто a — поле класса B."},
+{"topic": "2025 · Наследование полей", "title": "Чему равны поля объекта b после выполнения кода?", "code": "class A {\n    int n, m;\npublic:\n    A(int x,int y):n(x),m(y){}\n};\nclass B: public A {\n    int n;\npublic:\n    B(int x,int y):A(x,y),n(y){}\n};\nint main(){ B b(0,1); }", "options": [], "answer": "<b>A::n = 0, A::m = 1, B::n = 1</b>. В B объявлено собственное поле n, которое не заменяет поле A::n, а скрывает его по обычному имени."},
+{"topic": "2025 · Виртуальные функции", "title": "Что выведет программа?", "code": "class Parent {\nprotected: int x;\npublic:\n    Parent(int a=10):x(a){}\n    virtual void print(){ cout<<\"Попытка № \"<<x; }\n};\nclass Child: public Parent {\npublic:\n    Child(int a):Parent(a){}\n    void print() override { cout<<\"Попытка № \"<<x; }\n};\nint main(){ Parent* p=new Child(5); p->print(); delete p; }", "options": [], "answer": "<b>Попытка № 5</b>. print() виртуальный, поэтому вызывается Child::print(). В реальном коде у Parent должен быть виртуальный деструктор, если удаляем производный объект через Parent*."},
+{"topic": "2025 · Классы и static", "title": "Опишите класс AgeMaximum: name, age и статическое поле максимального возраста среди созданных объектов. Добавьте конструктор, геттеры и сеттеры.", "code": "", "options": [], "answer": "<pre class=\"code\" style=\"margin:0\">class AgeMaximum {\n    string name;\n    int age;\n    static int maxAge;\npublic:\n    AgeMaximum(string n, int a):name(n),age(a) {\n        if (age > maxAge) maxAge = age;\n    }\n    string getName() const { return name; }\n    int getAge() const { return age; }\n    void setName(string n) { name = n; }\n    void setAge(int a) {\n        age = a;\n        if (age > maxAge) maxAge = age;\n    }\n    static int getMaxAge() { return maxAge; }\n};\nint AgeMaximum::maxAge = 0;</pre>Это хранит максимум среди текущих/когда-либо обновлённых значений, но не пересчитывает максимум вниз, если самый старший объект уменьшил возраст или был удалён. Для точного максимума среди живых объектов нужна дополнительная структура учёта."}
+],
+"other":[],
+"ai": [
+{"topic": "ИИ · Наследование", "title": "Что выведет программа?", "code": "class A {\npublic:\n    void show() { cout << \"A\"; }\n};\nclass B : public A {\npublic:\n    void show() { cout << \"B\"; }\n};\nint main() {\n    B obj;\n    obj.show();\n}", "options": ["A", "B", "AB", "Ошибка компиляции"], "correctIndex": 1, "answer": "Правильный ответ: <b>B</b>. Вызывается метод B::show(), потому что объект имеет тип B. Это обычное скрытие метода базового класса, не виртуальный вызов."},
+{"topic": "ИИ · Виртуальные функции", "title": "Что выведет программа?", "code": "class A {\npublic:\n    virtual void print() { cout << \"A\"; }\n};\nclass B : public A {\npublic:\n    void print() override { cout << \"B\"; }\n};\nint main() {\n    B b;\n    A* p = &b;\n    p->print();\n}", "options": ["A", "B", "AB", "Ошибка компиляции"], "correctIndex": 1, "answer": "Правильный ответ: <b>B</b>. print() виртуальная. Вызов через A* выбирает реализацию фактического типа объекта — B::print()."},
+{"topic": "ИИ · Виртуальные функции", "title": "Что выведет программа?", "code": "class A {\npublic:\n    virtual void f() { cout << 1; }\n};\nclass B : public A {\npublic:\n    void f() override { cout << 2; }\n};\nint main() {\n    B b;\n    A& r = b;\n    r.f();\n}", "options": ["1", "2", "12", "Ошибка компиляции"], "correctIndex": 1, "answer": "Правильный ответ: <b>2</b>. Ссылка базового типа привязана к объекту B. Виртуальный вызов выполняет B::f()."},
+{"topic": "ИИ · Статические члены", "title": "Какой результат?", "code": "class Counter {\npublic:\n    static int n;\n    Counter() { ++n; }\n};\nint Counter::n = 0;\nint main() {\n    Counter a, b;\n    cout << Counter::n;\n}", "options": ["0", "1", "2", "Ошибка компиляции"], "correctIndex": 2, "answer": "Правильный ответ: <b>2</b>. n — общий член класса. Конструктор каждого объекта увеличивает его на единицу; создано два объекта."},
+{"topic": "ИИ · Статические члены", "title": "Как правильно обратиться к статическому полю count класса Item?", "code": "", "options": ["Item.count", "Item::count", "Item->count", "this.count"], "correctIndex": 1, "answer": "Правильный ответ: <b>Item::count</b>. Статический член принадлежит классу, поэтому стандартная запись обращения — Item::count. Через объект тоже возможно, но это менее наглядно."},
+{"topic": "ИИ · Friend", "title": "Для чего используется friend-функция?", "code": "", "options": ["Чтобы функция стала виртуальной", "Чтобы функция получила доступ к private/protected членам класса", "Чтобы создать объект без конструктора", "Чтобы запретить наследование"], "correctIndex": 1, "answer": "Правильный ответ: <b>Чтобы функция получила доступ к private/protected членам класса</b>. Объявление friend предоставляет указанной функции доступ к закрытым членам класса. При этом сама функция не становится методом класса."},
+{"topic": "ИИ · Перегрузка операторов", "title": "Что должен возвращать operator<< для поддержки цепочки cout << a << b?", "code": "", "options": ["void", "ostream", "ostream&", "const ostream&"], "correctIndex": 2, "answer": "Правильный ответ: <b>ostream&</b>. Оператор вывода обычно принимает ostream& и возвращает ostream&. Возврат ссылки позволяет продолжить цепочку вывода."},
+{"topic": "ИИ · Перегрузка операторов", "title": "Какой параметр обычно принимает operator<< при выводе объекта obj класса X?", "code": "", "options": ["X obj", "const X& obj", "X* obj", "X&& obj обязательно"], "correctIndex": 1, "answer": "Правильный ответ: <b>const X& obj</b>. Объект обычно передают как const X&, чтобы не копировать его и разрешить вывод константных объектов."},
+{"topic": "ИИ · Перегрузка операторов", "title": "Какой оператор нельзя перегрузить в C++?", "code": "", "options": ["+", "[]", "::", "=="], "correctIndex": 2, "answer": "Правильный ответ: <b>::</b>. Оператор разрешения области видимости :: нельзя перегрузить. +, [] и == перегружаются."},
+{"topic": "ИИ · Конструкторы", "title": "Что такое список инициализации конструктора?", "code": "class A {\n    const int x;\npublic:\n    A(int v) : x(v) {}\n};", "options": ["Способ вызвать деструктор", "Способ инициализировать поля до выполнения тела конструктора", "Оператор копирования", "Обязательная часть любого метода"], "correctIndex": 1, "answer": "Правильный ответ: <b>Способ инициализировать поля до выполнения тела конструктора</b>. Список инициализации задаёт начальные значения базовых классов и полей. Он необходим для const-полей и ссылок."},
+{"topic": "ИИ · Деструкторы", "title": "Какой деструктор нужен базовому классу, если объекты производных классов удаляются через указатель на базовый?", "code": "", "options": ["Обычный невиртуальный", "Виртуальный", "Статический", "Приватный без friend"], "correctIndex": 1, "answer": "Правильный ответ: <b>Виртуальный</b>. У базового класса должен быть virtual-деструктор, чтобы удаление через Base* корректно вызвало деструктор производного класса."},
+{"topic": "ИИ · Наследование", "title": "Какой тип наследования используется по умолчанию для class B : A?", "code": "", "options": ["public", "protected", "private", "virtual"], "correctIndex": 2, "answer": "Правильный ответ: <b>private</b>. Для class наследование по умолчанию private. Для struct — public."},
+{"topic": "ИИ · Наследование", "title": "Что будет доступно в производном классе из protected-поля базового класса?", "code": "", "options": ["Нигде недоступно", "Доступно напрямую в методах производного класса", "Только через объект базового класса извне", "Только в main"], "correctIndex": 1, "answer": "Правильный ответ: <b>Доступно напрямую в методах производного класса</b>. protected-члены доступны методам производного класса, но не становятся общедоступными для внешнего кода."},
+{"topic": "ИИ · Шаблоны", "title": "Что выведет функция-шаблон?", "code": "template<class T>\nT add(T a, T b) { return a + b; }\nint main() {\n    cout << add(3, 4);\n}", "options": ["34", "7", "Ошибка компиляции", "0"], "correctIndex": 1, "answer": "Правильный ответ: <b>7</b>. Компилятор выводит T как int. Функция возвращает сумму 3 + 4 = 7."},
+{"topic": "ИИ · Шаблоны", "title": "Какой тип T будет выведен в вызове f(2.5), если объявлено template<class T> void f(T x)?", "code": "", "options": ["int", "double", "char", "Нельзя вывести"], "correctIndex": 1, "answer": "Правильный ответ: <b>double</b>. Литерал 2.5 имеет тип double, поэтому T выводится как double."},
+{"topic": "ИИ · Указатели и наследование", "title": "Какое присваивание допустимо при public-наследовании B от A?", "code": "class A {};\nclass B : public A {};\nB b;", "options": ["A* p = &b;", "B* p = new A;", "A obj = b; — всегда ошибка", "B& r = *static_cast<B*>(new A);"], "correctIndex": 0, "answer": "Правильный ответ: <b>A* p = &b;</b>. Указатель на базовый класс может указывать на объект производного класса (upcasting). Обратное преобразование автоматически не выполняется."},
+{"topic": "ИИ · Копирование объектов", "title": "Что обычно делает конструктор копирования?", "code": "class A {\n    int x;\npublic:\n    A(const A& other) : x(other.x) {}\n};", "options": ["Создаёт объект на основе другого объекта того же класса", "Удаляет исходный объект", "Вызывает operator=", "Преобразует объект в указатель"], "correctIndex": 0, "answer": "Правильный ответ: <b>Создаёт объект на основе другого объекта того же класса</b>. Конструктор копирования создаёт новый объект, копируя состояние существующего объекта того же класса."},
+{"topic": "ИИ · Перегрузка операторов", "title": "Какой оператор вызывается в выражении a + b, если для класса X перегружен operator+ как метод?", "code": "", "options": ["a.operator+(b)", "b.operator+(a)", "operator<<(a,b)", "a.operator=(b)"], "correctIndex": 0, "answer": "Правильный ответ: <b>a.operator+(b)</b>. Для перегруженного бинарного оператора-метода выражение a + b эквивалентно a.operator+(b)."},
+{"topic": "ИИ · Полиморфизм", "title": "Какое условие необходимо для динамического полиморфизма через базовый указатель?", "code": "", "options": ["Метод должен быть static", "Метод должен быть virtual и переопределён в производном классе", "Класс должен быть friend", "Все поля должны быть public"], "correctIndex": 1, "answer": "Правильный ответ: <b>Метод должен быть virtual и переопределён в производном классе</b>. Динамический выбор реализации через базовый указатель обеспечивается виртуальными функциями."},
+{"topic": "ИИ · Статические члены", "title": "Сколько копий обычного static-поля существует у нетемплейтного класса?", "code": "", "options": ["По одной на каждый объект", "Одна общая на класс", "Две", "Зависит от числа методов"], "correctIndex": 1, "answer": "Правильный ответ: <b>Одна общая на класс</b>. У обычного класса статический член один на весь класс, а не отдельный для каждого объекта."}
+],
+};
+
+
+// Пробный экзамен: вопросы ИИ имеют явный correctIndex, поэтому проверка не зависит от текста ответа.
+let examTimerId = null, examSeconds = 1800, examSet = [], examAnswers = [];
+function startExam(){
+  const pool = [...data.ai].filter(q => Array.isArray(q.options) && q.options.length >= 2 && Number.isInteger(q.correctIndex));
+  if(pool.length < 16){ alert("Для экзамена нужно минимум 16 вопросов с вариантами ответа."); return; }
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  examSet = pool.slice(0,16);
+  examAnswers = new Array(examSet.length).fill(null);
+  examSeconds = 1800;
+  document.getElementById("examPanel").classList.remove("hidden");
+  document.getElementById("examResult").style.display="none";
+  document.getElementById("examQuestions").innerHTML = examSet.map((q,i)=>`
+    <article class="card">
+      <div class="card-top"><span class="topic">${escapeHtml(q.topic)}</span><span class="number">${i+1} / ${examSet.length}</span></div>
+      <h3 class="question">${escapeHtml(q.title)}</h3>
+      ${q.code ? `<pre class="code"><code>${escapeHtml(q.code)}</code></pre>` : ""}
+      ${q.options.map((o,j)=>`<label class="exam-option"><input type="radio" name="exam-${i}" value="${j}"><span>${escapeHtml(o)}</span></label>`).join("")}
+    </article>`).join("");
+  document.getElementById("examQuestions").querySelectorAll("input[type=radio]").forEach(input=>{
+    input.addEventListener("change",()=>{
+      const i=Number(input.name.split("-")[1]);
+      examAnswers[i]=Number(input.value);
+      input.closest(".card").querySelectorAll(".exam-option").forEach(label=>label.classList.remove("selected"));
+      input.closest(".exam-option").classList.add("selected");
+      document.getElementById("examProgress").textContent=`Отвечено: ${examAnswers.filter(x=>x!==null).length} из ${examSet.length}`;
+    });
+  });
+  document.getElementById("examProgress").textContent="Отвечено: 0 из 16";
+  clearInterval(examTimerId);
+  updateExamTimer();
+  examTimerId=setInterval(()=>{examSeconds--;updateExamTimer();if(examSeconds<=0)finishExam();},1000);
+  document.getElementById("examStartBtn").classList.add("hidden");
+  document.getElementById("examPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function updateExamTimer(){
+  const m=Math.floor(examSeconds/60),s=examSeconds%60;
+  const el=document.getElementById("examTimer");
+  el.textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+  el.classList.toggle("danger",examSeconds<=60);
+}
+function finishExam(){
+  if(!examSet.length)return;
+  clearInterval(examTimerId);examTimerId=null;
+  let score=0;
+  examSet.forEach((q,i)=>{if(examAnswers[i]===q.correctIndex)score++;});
+  const result=document.getElementById("examResult");
+  result.style.display="block";
+  result.innerHTML=`<h3>${score>=9?"Экзамен сдан":"Экзамен не сдан"}</h3>
+    <p>Результат: <b>${score} из ${examSet.length}</b> (${Math.round(score/examSet.length*100)}%). Для сдачи нужно 9 правильных ответов.</p>
+    ${examSet.map((q,i)=>`<div style="padding:10px 0;border-top:1px solid var(--line)"><b>${i+1}. ${escapeHtml(q.title)}</b><br><span style="color:${examAnswers[i]===q.correctIndex?'var(--accent2)':'var(--danger)'}">${examAnswers[i]===null?'Нет ответа':examAnswers[i]===q.correctIndex?'Верно':'Неверно'}</span><br>Правильный ответ: <b>${escapeHtml(q.options[q.correctIndex])}</b><br><span>${q.answer}</span></div>`).join("")}
+    <button class="primary" id="examBackBtn" type="button" style="margin-top:12px">Вернуться к вопросам</button>`;
+  document.getElementById("examSubmitBtn").disabled=true;
+  document.getElementById("examBackBtn").addEventListener("click",closeExam);
+  result.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function closeExam(){
+  clearInterval(examTimerId);examTimerId=null;examSet=[];examAnswers=[];
+  document.getElementById("examPanel").classList.add("hidden");
+  document.getElementById("examStartBtn").classList.remove("hidden");
+  document.getElementById("examSubmitBtn").disabled=false;
+  document.getElementById("examTimer").classList.remove("danger");
+  document.getElementById("examStartBtn").scrollIntoView({behavior:"smooth",block:"center"});
+}
+document.getElementById("examStartBtn").addEventListener("click",startExam);
+document.getElementById("examSubmitBtn").addEventListener("click",finishExam);
+document.getElementById("examQuitBtn").addEventListener("click",closeExam);
+
+// Локальная авторизация и пользовательские задания.
+const AUTH_USERS={"OOP":"OOP","admin":"chernishovpidor"};
+let activeUser=null;
+const savedQuestions=(()=>{try{return JSON.parse(localStorage.getItem("oop_cpp_custom_questions")||"{}")}catch{return {}}})();
+["2026","2025","other","ai"].forEach(year=>{if(Array.isArray(savedQuestions[year])) data[year].push(...savedQuestions[year]);});
+function saveCustomQuestions(){
+ const custom={};
+ ["2026","2025","other","ai"].forEach(year=>custom[year]=data[year].filter(q=>q.custom));
+ try{localStorage.setItem("oop_cpp_custom_questions",JSON.stringify(custom));return true;}catch(e){return false;}
+}
+const loginScreen=document.getElementById("loginScreen");
+const appShell=document.getElementById("appShell");
+document.getElementById("loginForm").addEventListener("submit",event=>{
+ event.preventDefault();
+ const name=document.getElementById("loginName").value;
+ const password=document.getElementById("loginPassword").value;
+ if(AUTH_USERS[name]!==password){document.getElementById("loginError").textContent="Неверный логин или пароль.";return;}
+ activeUser=name;loginScreen.classList.add("hidden");appShell.classList.remove("hidden");
+ document.getElementById("userChip").textContent=name==="admin"?"ADMIN":"УЧЕНИК";
+ document.getElementById("adminPanel").classList.toggle("hidden",name!=="admin");
+});
+document.getElementById("logoutBtn").addEventListener("click",()=>{activeUser=null;appShell.classList.add("hidden");loginScreen.classList.remove("hidden");document.getElementById("loginPassword").value="";document.getElementById("loginError").textContent="";});
+document.getElementById("addQuestionForm").addEventListener("submit",async event=>{
+ event.preventDefault();if(activeUser!=="admin")return;
+ const file=document.getElementById("newPhoto").files[0];let image="";
+ if(file){if(!file.type.startsWith("image/")){document.getElementById("adminStatus").textContent="Можно загрузить только изображение.";return;}if(file.size>1500000){document.getElementById("adminStatus").textContent="Фото слишком большое. Максимум 1,5 МБ.";return;}image=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);});}
+ const year=document.getElementById("newYear").value;
+ const question={topic:document.getElementById("newTopic").value.trim(),title:document.getElementById("newTitle").value.trim(),code:document.getElementById("newCode").value,options:document.getElementById("newOptions").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),answer:document.getElementById("newAnswer").value.trim(),image,custom:true};
+ if(!question.topic||!question.title||!question.answer)return;
+ data[year].push(question);
+ if(!saveCustomQuestions()){data[year].pop();document.getElementById("adminStatus").textContent="Не удалось сохранить: переполнено хранилище браузера. Уменьши размер фото.";return;}
+ currentYear=year;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.year===year));
+ document.getElementById("newYear").value=year;document.getElementById("addQuestionForm").reset();
+ refreshTopics();topicFilter.value=question.topic;render();
+ document.getElementById("adminStatus").textContent="Задание добавлено и сохранено в этом браузере.";
+});
+
+const root=document.documentElement;
+let currentYear="2026";
+const questions=document.getElementById("questions");
+const search=document.getElementById("search");
+const topicFilter=document.getElementById("topicFilter");
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function render(){
+ const list=data[currentYear]||[];
+ const term=search.value.trim().toLocaleLowerCase("ru");
+ const topic=topicFilter.value;
+ const filtered=list.map((q,i)=>({...q,index:i})).filter(q=>(!topic||q.topic===topic)&&(!term||[q.title,q.topic,q.code,...q.options].join(" ").toLocaleLowerCase("ru").includes(term)));
+ document.getElementById("countLabel").textContent=`Показано ${filtered.length} из ${list.length} вопросов`;
+ document.getElementById("totalStat").textContent=String(data["2026"].length + data["2025"].length + data["ai"].length);
+ if(!filtered.length){questions.innerHTML=`<div class="empty">${list.length?"Ничего не найдено. Попробуй изменить запрос или фильтр.":"Вопросы за этот год пока не добавлены."}</div>`;return;}
+ questions.innerHTML=filtered.map(q=>`<article class="card">
+  <div class="card-top"><span class="topic">${escapeHtml(q.topic)}</span><span class="number">Вопрос ${q.index+1}</span></div>
+  <h3 class="question">${escapeHtml(q.title)}</h3>
+  ${q.code?`<pre class="code"><code>${escapeHtml(q.code)}</code></pre>`:""}
+  ${q.image?`<img class="question-photo" src="${q.image}" alt="Фотография задания">`:""}
+  ${q.options.length?`<ul class="options">${q.options.map(o=>`<li class="option">${escapeHtml(o)}</li>`).join("")}</ul>`:""}
+  <button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+  <div class="answer">${q.custom?escapeHtml(q.answer).replace(/\n/g,"<br>"):q.answer}</div>
+ </article>`).join("");
+}
+function refreshTopics(){
+ const topics=[...new Set((data[currentYear]||[]).map(q=>q.topic))];
+ topicFilter.innerHTML='<option value="">Все темы</option>'+topics.map(t=>`<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
+}
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{
+ currentYear=btn.dataset.year;
+ document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===btn));
+ topicFilter.value="";
+ refreshTopics();render();
+}));
+search.addEventListener("input",render);
+topicFilter.addEventListener("change",render);
+questions.addEventListener("click",event=>{
+ const btn=event.target.closest(".answer-btn");
+ if(!btn)return;
+ const answer=btn.nextElementSibling;
+ const opened=answer.classList.toggle("open");
+ btn.textContent=opened?"Скрыть разбор":"Показать разбор";
+ btn.setAttribute("aria-expanded",String(opened));
+});
+document.getElementById("themeBtn").addEventListener("click",()=>{
+ const dark=root.dataset.theme!=="dark";
+ root.dataset.theme=dark?"dark":"light";
+ document.getElementById("themeBtn").textContent=dark?"☀️ Светлая тема":"🌙 Тёмная тема";
+});
+refreshTopics();render();
+</script>
+</body>
+</html>
