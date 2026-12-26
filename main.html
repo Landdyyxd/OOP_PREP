@@ -27,7 +27,7 @@
  <div class="eyebrow">Твоя база вопросов</div>
  <h2>Разберись в C++<br>до автоматизма.</h2>
  <p>Вопросы по наследованию, виртуальным функциям, friend, static, шаблонам и перегрузке операторов. Сначала подумай — потом открывай разбор. В разделе «ИИ» — дополнительные авторские тренировочные вопросы по тем же темам.</p>
- <div class="stats"><div class="stat"><strong id="totalStat">234</strong><span>вопросов в базе</span></div><div class="stat"><strong>8</strong><span>тематических блоков</span></div><div class="stat"><strong>2026</strong><span>основной вариант</span></div></div>
+ <div class="stats"><div class="stat"><strong id="totalStat">241</strong><span>вопросов в базе</span></div><div class="stat"><strong>8</strong><span>тематических блоков</span></div><div class="stat"><strong>2026</strong><span>основной вариант</span></div></div>
 </section>
 <section class="admin-tools hidden" id="adminPanel">
  <h3>Панель администратора</h3><p>Добавление заданий в текущую базу. Можно прикрепить фотографию условия.</p>
@@ -1967,6 +1967,110 @@ int main() {
 <ul class="options"><li class="option">Вставка кода</li></ul>
 <button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
 <div class="answer">Ответ: <b>const</b>. Квалификатор const должен совпадать у базового и производного методов. После его добавления вызов через Base* напечатает Derived. Запись const override дополнительно попросит компилятор проверить переопределение.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 2 · Уровень 1</span><span class="number">Вопрос 96</span></div>
+<h3 class="question">Вставьте ключевое слово, чтобы поля x, y, z по умолчанию были закрыты и открытым оставался только метод mod().</h3>
+<pre class="code"><code>___ Vector3D {
+    double x, y, z;
+public:
+    double mod();
+};</code></pre>
+<ul class="options"><li class="option">Вставка кода</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Ответ: <b>class</b>. У class члены до первого спецификатора доступа закрыты по умолчанию. Метка public делает метод mod() открытым.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 4 · Уровень 2</span><span class="number">Вопрос 97</span></div>
+<h3 class="question">Какие пары «модификатор наследования — доступ члена в производном классе» соответствуют таблице из лекции? Выберите все подходящие.</h3>
+<ul class="options"><li class="option">public-наследование, private-член → private</li><li class="option">private-наследование, public-член → private</li><li class="option">protected-наследование, public-член → private</li><li class="option">private-наследование, protected-член → недоступен</li><li class="option">public-наследование, protected-член → protected</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Верные ответы: <b>2 и 5</b>. При private-наследовании открытые и защищённые члены базового класса становятся закрытыми в производном классе. При protected-наследовании открытые члены становятся защищёнными. При public-наследовании защищённые члены сохраняют свой уровень доступа. К закрытым членам базового класса методы производного класса напрямую обращаться не могут.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 2 · Уровень 2</span><span class="number">Вопрос 98</span></div>
+<h3 class="question">Вставьте операцию освобождения памяти, чтобы деструктор корректно удалял динамический массив.</h3>
+<pre class="code"><code>class Massiv {
+    int* m_array;
+    int m_length;
+public:
+    Massiv(int length) {
+        m_array = new int[length];
+        m_length = length;
+    }
+    ~Massiv() { ___ m_array; }
+};</code></pre>
+<ul class="options"><li class="option">Вставка кода</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Ответ: <b>delete[]</b>. Память выделена выражением new int[length], поэтому её освобождают выражением delete[] m_array.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 8 · Уровень 3</span><span class="number">Вопрос 99</span></div>
+<h3 class="question">Два варианта поиска максимума отличаются тем, какой из равных максимальных элементов они возвращают. Какую информацию допустимо отбросить в спецификации, оставаясь в рамках абстракции через спецификацию?</h3>
+<ul class="options"><li class="option">Что максимальный элемент вообще найден</li><li class="option">Тип возвращаемого значения</li><li class="option">Какой именно из равных максимальных элементов найден</li><li class="option">Что массив непуст</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Верный ответ: <b>3</b>. Спецификация может обещать возврат любого максимального элемента. Правило выбора между равными можно опустить, если пользователь функции может принять любой из них. Условие непустого массива, тип результата и гарантия его максимальности остаются частью спецификации.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 6 · Уровень 1</span><span class="number">Вопрос 100</span></div>
+<h3 class="question">Почему программа не компилируется: что не объявлено до friend-объявления?</h3>
+<pre class="code"><code>class Point {
+    int x, y;
+public:
+    Point(int a = 0, int b = 0) : x(a), y(b) {}
+    friend bool IsInside(Circle &amp;c, Point &amp;p);
+};
+
+class Circle {
+    int cx, cy, r;
+public:
+    Circle(int a, int b, int R) : cx(a), cy(b), r(R) {}
+    friend bool IsInside(Circle &amp;c, Point &amp;p);
+};
+
+int main() {
+    Circle c(0, 0, 5);
+    Point p(3, 4);
+    return 0;
+}</code></pre>
+<ul class="options"><li class="option">Функция не может быть другом двух классов одновременно</li><li class="option">Объявление friend допустимо только в разделе public</li><li class="option">Параметр Point &amp;p нельзя указывать в friend-объявлении</li><li class="option">Класс Circle ещё не объявлен в точке объявления friend, нужен прототип class Circle;</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Верный ответ: <b>4</b>. Перед определением Point нужно написать предварительное объявление class Circle;. Для параметра типа Circle&amp; этого достаточно. Одна функция может быть другом обоих классов, а объявление friend допустимо в любой секции доступа.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 1 · Уровень 2</span><span class="number">Вопрос 101</span></div>
+<h3 class="question">Вставьте определение статического члена класса с начальным значением 1.</h3>
+<pre class="code"><code>#include &lt;iostream&gt;
+using namespace std;
+
+class TBase {
+    int size;
+public:
+    static int nw;
+    TBase() : size(0) {}
+};
+
+___ = 1;
+
+int main() {
+    cout &lt;&lt; TBase::nw;
+    return 0;
+}</code></pre>
+<ul class="options"><li class="option">Вставка кода</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Ответ: <b>int TBase::nw</b>. Полная строка определения выглядит так: int TBase::nw = 1;. Объявление внутри класса указывает, что поле статическое. В определении снаружи указывают тип и имя с квалификатором TBase::.</div></article>
+<article class="card">
+<div class="card-top"><span class="topic">Тема 7 · Уровень 3</span><span class="number">Вопрос 102</span></div>
+<h3 class="question">Вставьте тип возвращаемого значения метода Max, описанного вне класса.</h3>
+<pre class="code"><code>template &lt;class X&gt;
+class Pair {
+    X a, b;
+public:
+    Pair(X x1, X x2) : a(x1), b(x2) {}
+    X Max();
+};
+
+template &lt;class X&gt;
+___ Pair&lt;X&gt;::Max() {
+    return a &gt; b ? a : b;
+}</code></pre>
+<ul class="options"><li class="option">Вставка кода</li></ul>
+<button class="answer-btn" type="button" aria-expanded="false">Показать разбор</button>
+<div class="answer">Ответ: <b>X</b>. Метод объявлен как X Max(), поэтому его определение начинается с X Pair&lt;X&gt;::Max(). Тип X задан параметром шаблона.</div></article>
 </main>
 <div class="footer">ООП C++ · Личная база для подготовки · Ответы можно раскрывать и скрывать</div>
 </div>
@@ -3329,7 +3433,14 @@ int main() {
     Base* p = &d;
     p->show();
     return 0;
-}`,options:["Вставка кода"],answer:"Ответ: <b>const</b>. Квалификатор const должен совпадать у базового и производного методов. После его добавления вызов через Base* напечатает Derived. Запись const override дополнительно попросит компилятор проверить переопределение."}
+}`,options:["Вставка кода"],answer:"Ответ: <b>const</b>. Квалификатор const должен совпадать у базового и производного методов. После его добавления вызов через Base* напечатает Derived. Запись const override дополнительно попросит компилятор проверить переопределение."},
+{"topic": "Тема 2 · Уровень 1", "title": "Вставьте ключевое слово, чтобы поля x, y, z по умолчанию были закрыты и открытым оставался только метод mod().", "code": "___ Vector3D {\n    double x, y, z;\npublic:\n    double mod();\n};", "options": ["Вставка кода"], "answer": "Ответ: <b>class</b>. У class члены до первого спецификатора доступа закрыты по умолчанию. Метка public делает метод mod() открытым."},
+{"topic": "Тема 4 · Уровень 2", "title": "Какие пары «модификатор наследования — доступ члена в производном классе» соответствуют таблице из лекции? Выберите все подходящие.", "code": "", "options": ["public-наследование, private-член → private", "private-наследование, public-член → private", "protected-наследование, public-член → private", "private-наследование, protected-член → недоступен", "public-наследование, protected-член → protected"], "answer": "Верные ответы: <b>2 и 5</b>. При private-наследовании открытые и защищённые члены базового класса становятся закрытыми в производном классе. При protected-наследовании открытые члены становятся защищёнными. При public-наследовании защищённые члены сохраняют свой уровень доступа. К закрытым членам базового класса методы производного класса напрямую обращаться не могут."},
+{"topic": "Тема 2 · Уровень 2", "title": "Вставьте операцию освобождения памяти, чтобы деструктор корректно удалял динамический массив.", "code": "class Massiv {\n    int* m_array;\n    int m_length;\npublic:\n    Massiv(int length) {\n        m_array = new int[length];\n        m_length = length;\n    }\n    ~Massiv() { ___ m_array; }\n};", "options": ["Вставка кода"], "answer": "Ответ: <b>delete[]</b>. Память выделена выражением new int[length], поэтому её освобождают выражением delete[] m_array."},
+{"topic": "Тема 8 · Уровень 3", "title": "Два варианта поиска максимума отличаются тем, какой из равных максимальных элементов они возвращают. Какую информацию допустимо отбросить в спецификации, оставаясь в рамках абстракции через спецификацию?", "code": "", "options": ["Что максимальный элемент вообще найден", "Тип возвращаемого значения", "Какой именно из равных максимальных элементов найден", "Что массив непуст"], "answer": "Верный ответ: <b>3</b>. Спецификация может обещать возврат любого максимального элемента. Правило выбора между равными можно опустить, если пользователь функции может принять любой из них. Условие непустого массива, тип результата и гарантия его максимальности остаются частью спецификации."},
+{"topic": "Тема 6 · Уровень 1", "title": "Почему программа не компилируется: что не объявлено до friend-объявления?", "code": "class Point {\n    int x, y;\npublic:\n    Point(int a = 0, int b = 0) : x(a), y(b) {}\n    friend bool IsInside(Circle &c, Point &p);\n};\n\nclass Circle {\n    int cx, cy, r;\npublic:\n    Circle(int a, int b, int R) : cx(a), cy(b), r(R) {}\n    friend bool IsInside(Circle &c, Point &p);\n};\n\nint main() {\n    Circle c(0, 0, 5);\n    Point p(3, 4);\n    return 0;\n}", "options": ["Функция не может быть другом двух классов одновременно", "Объявление friend допустимо только в разделе public", "Параметр Point &p нельзя указывать в friend-объявлении", "Класс Circle ещё не объявлен в точке объявления friend, нужен прототип class Circle;"], "answer": "Верный ответ: <b>4</b>. Перед определением Point нужно написать предварительное объявление class Circle;. Для параметра типа Circle&amp; этого достаточно. Одна функция может быть другом обоих классов, а объявление friend допустимо в любой секции доступа."},
+{"topic": "Тема 1 · Уровень 2", "title": "Вставьте определение статического члена класса с начальным значением 1.", "code": "#include <iostream>\nusing namespace std;\n\nclass TBase {\n    int size;\npublic:\n    static int nw;\n    TBase() : size(0) {}\n};\n\n___ = 1;\n\nint main() {\n    cout << TBase::nw;\n    return 0;\n}", "options": ["Вставка кода"], "answer": "Ответ: <b>int TBase::nw</b>. Полная строка определения выглядит так: int TBase::nw = 1;. Объявление внутри класса указывает, что поле статическое. В определении снаружи указывают тип и имя с квалификатором TBase::."},
+{"topic": "Тема 7 · Уровень 3", "title": "Вставьте тип возвращаемого значения метода Max, описанного вне класса.", "code": "template <class X>\nclass Pair {\n    X a, b;\npublic:\n    Pair(X x1, X x2) : a(x1), b(x2) {}\n    X Max();\n};\n\ntemplate <class X>\n___ Pair<X>::Max() {\n    return a > b ? a : b;\n}", "options": ["Вставка кода"], "answer": "Ответ: <b>X</b>. Метод объявлен как X Max(), поэтому его определение начинается с X Pair&lt;X&gt;::Max(). Тип X задан параметром шаблона."}
 ],
 "2025": [
 {"topic": "2025 · Шаблоны и наследование", "title": "Дан класс с полями int n; int **arr, где arr — двумерный массив n×n. Напишите конструктор, который принимает размерность и исходную матрицу и создаёт собственную копию.", "code": "class Matrix {\n    int n;\n    int **arr;\npublic:\n    // конструктор\n};", "options": [], "answer": "<pre class=\"code answer-code\">Matrix(int _n, int** _arr) : n(_n) {\n    arr = new int*[n];\n    for (int i = 0; i < n; ++i) {\n        arr[i] = new int[n];\n        for (int j = 0; j < n; ++j)\n            arr[i][j] = _arr[i][j];\n    }\n}</pre>Это глубокое копирование: выделяется память под строки и копируется каждый элемент. В полноценном классе также нужны деструктор, конструктор копирования и operator=."},
