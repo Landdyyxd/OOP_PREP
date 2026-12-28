@@ -557,70 +557,6 @@ header {
   border: 1px solid var(--line);
 }
 
-@media (max-width: 650px) {
-  .shell {
-    padding: 20px 13px 55px;
-  }
-
-  header {
-    align-items: flex-start;
-  }
-
-  .brand h1 {
-    font-size: 16px;
-  }
-
-  .logo {
-    width: 40px;
-    height: 40px;
-  }
-
-  .ghost {
-    padding: 8px 10px;
-    font-size: 12px;
-  }
-
-  .hero {
-    padding: 22px 19px;
-  }
-
-  .hero:after {
-    font-size: 75px;
-    right: 14px;
-  }
-
-  .toolbar {
-    grid-template-columns: 1fr;
-  }
-
-  .tabs {
-    display: grid;
-    grid-template-columns: repeat(4,1fr);
-  }
-
-  .tab {
-    padding: 9px 5px;
-    font-size: 13px;
-  }
-
-  .card {
-    padding: 15px;
-  }
-
-  .question {
-    font-size: 15px;
-  }
-
-  .code {
-    font-size: 11.5px;
-  }
-
-  .filters {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-}
-
 .exam-badge {
   display: inline-flex;
   align-items: center;
@@ -706,4 +642,104 @@ header {
 
 #examBackBtn {
   margin-top: 12px;
+}
+
+@media (max-width: 650px) {
+  .shell {
+    padding: 20px 13px 55px;
+  }
+
+  header,
+  .header-actions {
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  header {
+    gap: 12px;
+  }
+
+  .brand h1 {
+    font-size: 16px;
+  }
+
+  .logo {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+  }
+
+  .ghost {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 22px 19px;
+  }
+
+  .hero:after {
+    font-size: 75px;
+    right: 14px;
+  }
+
+  .toolbar,
+  .list,
+  .admin-grid,
+  .field {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tabs {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  .tab {
+    padding: 9px 5px;
+    font-size: 13px;
+  }
+
+  .filters {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .filters select {
+    max-width: 100%;
+  }
+
+  .admin-tools {
+    padding: 16px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  .card,
+  .exam-result-item {
+    overflow-wrap: anywhere;
+  }
+
+  .number,
+  .exam-option input {
+    flex-shrink: 0;
+  }
+
+  .question {
+    font-size: 15px;
+  }
+
+  .code {
+    font-size: 11.5px;
+  }
+}
+
+@media (max-height: 480px) {
+  .login-screen {
+    align-items: safe center;
+    overflow-y: auto;
+  }
 }
