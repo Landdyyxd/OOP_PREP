@@ -1101,6 +1101,269 @@
         "Вставка кода"
       ],
       "answer": "Ответ: <b>X</b>. Метод объявлен как X Max(), поэтому его определение начинается с X Pair&lt;X&gt;::Max(). Тип X задан параметром шаблона."
+    },
+    {
+      "topic": "Тема 2 · Уровень 2",
+      "title": "Какие утверждения о члене-ссылке в классе Ref верны? Выберите все подходящие.",
+      "code": "class Ref {\n    int& r;\npublic:\n    Ref(int& x) : r(x) {}\n    int get() const { return r; }\n};",
+      "options": [
+        "Ссылочный член обязан быть инициализирован в списке инициализации",
+        "Ссылка занимает в объекте столько же памяти, сколько объект, на который она ссылается",
+        "Присвоить ссылке значение в теле конструктора нельзя",
+        "Ссылочный член можно не инициализировать, если он не используется"
+      ],
+      "answer": "Верный ответ для показанного класса: <b>вариант 1</b>. У r нет инициализатора при объявлении, поэтому конструктор связывает ссылку с x в списке инициализации. Уже связанной ссылке можно присвоить значение: запись r = 3 изменит сам x и не перенаправит r. Стандарт не задаёт размер хранения ссылки в объекте."
+    },
+    {
+      "topic": "Тема 6 · Уровень 3",
+      "title": "Что выведет программа? Функция Scale возвращает объект класса, объявленного позже.",
+      "code": "#include <iostream>\nusing namespace std;\n\nclass Vector3D;\n\nclass Scalar {\n    int k;\npublic:\n    Scalar(int v) : k(v) {}\n    friend Vector3D Scale(const Scalar& s, const Vector3D& v);\n};\n\nclass Vector3D {\n    int x, y, z;\npublic:\n    Vector3D(int a, int b, int c) : x(a), y(b), z(c) {}\n    friend Vector3D Scale(const Scalar& s, const Vector3D& v);\n    friend ostream& operator<<(ostream& os, const Vector3D& v) {\n        os << \"(\" << v.x << \",\" << v.y << \",\" << v.z << \")\";\n        return os;\n    }\n};\n\nVector3D Scale(const Scalar& s, const Vector3D& v) {\n    return Vector3D(s.k * v.x, s.k * v.y, s.k * v.z);\n}\n\nint main() {\n    Scalar s(3);\n    Vector3D v(1, 2, 4);\n    cout << Scale(s, v);\n    return 0;\n}",
+      "options": [
+        "(3,6,4)",
+        "Ошибка компиляции",
+        "(3,6,12)",
+        "(1,2,4)"
+      ],
+      "answer": "Ответ: <b>(3,6,12)</b>. Предварительного объявления Vector3D достаточно для объявления Scale. В точке определения Scale оба класса уже определены, а дружба позволяет читать k и координаты. Каждая координата умножается на 3."
+    },
+    {
+      "topic": "Тема 7 · Уровень 2",
+      "title": "Вставьте тип объекта, чтобы переменная p хранила пару целых чисел.",
+      "code": "#include <iostream>\nusing namespace std;\n\ntemplate <class X>\nclass Pair {\n    X a, b;\npublic:\n    Pair(X x1, X x2) : a(x1), b(x2) {}\n    X Min() { return a < b ? a : b; }\n};\n\nint main() {\n    ___ p(7, 3);\n    cout << p.Min();\n    return 0;\n}",
+      "options": [
+        "Вставка кода"
+      ],
+      "answer": "Ответ: <b>Pair&lt;int&gt;</b>. Полное объявление — Pair&lt;int&gt; p(7, 3);. Оба поля имеют тип int, а Min() возвращает 3. Начиная с C++17 запись Pair p(7, 3); тоже допустима: тип выводится из аргументов конструктора."
+    },
+    {
+      "topic": "Тема 4 · Уровень 2",
+      "title": "Что произойдёт при вызове Show() у объекта Circle?",
+      "code": "class Point {\nprotected:\n    bool Visible;\npublic:\n    Point() : Visible(false) {}\n    void Show() { Visible = true; }\n};\n\nclass Circle : public Point {\npublic:\n    void Show() { Show(); }\n};\n\nint main() {\n    Circle c;\n    c.Show();\n    return 0;\n}",
+      "options": [
+        "Вызовется Point::Show()",
+        "Ошибка компиляции",
+        "Бесконечная рекурсия при вызове c.Show()",
+        "Программа завершится, не вызывая Show()"
+      ],
+      "answer": "Ответ: <b>бесконечная рекурсия при вызове c.Show()</b>. Неквалифицированный вызов Show() внутри Circle::Show() снова выбирает Circle::Show(). Чтобы вызвать метод базового класса, нужно написать Point::Show()."
+    },
+    {
+      "topic": "Тема 3 · Уровень 1",
+      "title": "Вставьте имя поля двери, чтобы вызвать метод rollup() у её окна.",
+      "code": "class Window {\npublic:\n    void rollup() {}\n};\n\nclass Door {\npublic:\n    Window window;\n};\n\nclass Car {\npublic:\n    Door left, right;\n};\n\nint main() {\n    Car car;\n    car.left.___.rollup();\n    return 0;\n}",
+      "options": [
+        "Вставка кода"
+      ],
+      "answer": "Ответ: <b>window</b>. car.left — левая дверь, а её открытое поле window имеет тип Window. Полный вызов — car.left.window.rollup()."
+    },
+    {
+      "topic": "Тема 6 · Уровень 1",
+      "title": "Поле r объявлено в разделе protected. Что произойдёт при компиляции программы с дружественной функцией getR()?",
+      "code": "#include <iostream>\nusing namespace std;\n\nclass Circle {\nprotected:\n    int r;\npublic:\n    Circle(int R) : r(R) {}\n    friend int getR(const Circle& c);\n};\n\nint getR(const Circle& c) { return c.r; }\n\nint main() {\n    Circle c(7);\n    cout << getR(c);\n    return 0;\n}",
+      "options": [
+        "Код скомпилируется: friend получает доступ и к protected, и к private",
+        "Ошибка компиляции: protected доступен только производным классам",
+        "Поле r станет public",
+        "Ошибка компиляции: friend открывает доступ только к private"
+      ],
+      "answer": "Ответ: <b>код скомпилируется и выведет 7</b>. Дружба даёт getR() доступ к protected и private членам Circle. Само поле r остаётся защищённым."
+    },
+    {
+      "topic": "Тема 8 · Уровень 3",
+      "title": "Какие утверждения о количестве операций и о расширении полного типа верны? Выберите все подходящие.",
+      "code": "",
+      "options": [
+        "Такие процедуры обязаны обращаться к представлению данных напрямую",
+        "Полный тип можно расширять процедурами, работающими вне типа",
+        "Введение каждой новой операции нужно соотносить с затратами на её реализацию",
+        "Чрезмерное количество операций затрудняет понимание абстракции и её реализацию",
+        "Чем больше операций, тем полнее тип, поэтому число операций ограничивать нельзя"
+      ],
+      "answer": "Верные ответы: <b>2, 3 и 4</b>. Внешние процедуры могут составлять новые операции из уже доступных через интерфейс. Не каждую полезную операцию нужно включать в сам тип: слишком большой интерфейс труднее понять, реализовать и поддерживать."
+    },
+    {
+      "topic": "Тема 5 · Уровень 3",
+      "title": "Что выведет программа при создании объекта Square и вызове методов moveTo() и draw()?",
+      "code": "#include <iostream>\nusing namespace std;\n\nclass Shape {\nprotected:\n    int x, y;\npublic:\n    Shape(int X, int Y) : x(X), y(Y) {\n        cout << \"Shape(\" << x << \",\" << y << \") \";\n    }\n    virtual void draw() const = 0;\n    int GetX() const { return x; }\n    void moveTo(int nx, int ny) { x = nx; y = ny; }\n    virtual ~Shape() {}\n};\n\nclass Square : public Shape {\n    int side;\npublic:\n    Square(int X, int Y, int S) : Shape(X, Y), side(S) {\n        cout << \"Square(\" << side << \") \";\n    }\n    void draw() const { cout << \"draw square \"; }\n};\n\nint main() {\n    Square s(1, 2, 3);\n    s.moveTo(5, 6);\n    s.draw();\n    cout << s.GetX() << endl;\n    return 0;\n}",
+      "options": [],
+      "answer": "Ответ: <b>Shape(1,2) Square(3) draw square 5</b>. Сначала работают конструкторы Shape и Square. Square реализует чисто виртуальный метод draw() const, поэтому его объект можно создать. Затем moveTo() меняет координаты, draw() печатает draw square, а GetX() возвращает новое значение 5."
+    },
+    {
+      "topic": "Тема 3 · Уровень 3",
+      "title": "Вставьте оператор, чтобы объявить объект вложенного типа Node класса List.",
+      "code": "#include <iostream>\nusing namespace std;\n\nclass List {\npublic:\n    class Node {\n    public:\n        int value;\n        Node() : value(0) {}\n    };\n};\n\nint main() {\n    List___Node n;\n    cout << n.value;\n    return 0;\n}",
+      "options": [
+        "Вставка кода"
+      ],
+      "answer": "Ответ: <b>::</b>. За пределами List имя открытого вложенного типа указывают как List::Node. Конструктор Node инициализирует value нулём."
+    },
+    {
+      "topic": "Тема 4 · Уровень 3",
+      "title": "Вставьте спецификатор доступа, чтобы сделать Circle::Show() закрытым методом.",
+      "code": "class Point {\nprotected:\n    bool Visible;\npublic:\n    Point() : Visible(false) {}\n    void Show() { Visible = true; }\n};\n\nclass Circle : public Point {\n    int Radius;\npublic:\n    Circle(int r) : Radius(r) {}\n___:\n    void Show() { Visible = true; }\n};\n\nint main() {\n    Circle c(5);\n    return 0;\n}",
+      "options": [
+        "Вставка кода"
+      ],
+      "answer": "Ответ: <b>private</b>. Объявленный в Circle метод скрывает одноимённый невиртуальный Point::Show() и имеет собственный уровень доступа. При этом открытый метод Point::Show() не становится закрытым."
+    },
+    {
+      "topic": "Тема 3 · Уровень 2",
+      "title": "Вставьте выражение, чтобы метод вложенного класса обратился к статическому полю внешнего класса.",
+      "code": "#include <iostream>\nusing namespace std;\n\nclass Outer {\npublic:\n    static int value;\n    class Inner {\n    public:\n        int get() const { return ___; }\n    };\n};\n\nint Outer::value = 7;\n\nint main() {\n    Outer::Inner i;\n    cout << i.get();\n    return 0;\n}",
+      "options": [
+        "Вставка кода"
+      ],
+      "answer": "Ответ: <b>Outer::value</b>. Для доступа к статическому полю не нужен объект Outer. В этом примере внутри Inner допустимо и короткое имя value, поскольку поиск имени находит его во внешнем классе."
+    },
+    {
+      "topic": "Тема 4 · Уровень 2",
+      "title": "Какие утверждения о методах Circle верны? Circle наследуется от Point, где Visible — protected, а Show() и Hide() — невиртуальные методы. Выберите все подходящие.",
+      "code": "",
+      "options": [
+        "В Circle::Show() можно обращаться к Visible, потому что оно protected в Point",
+        "Circle::Expand() может вызывать Hide() и Show() класса Circle",
+        "Вызов унаследованного Point::MoveTo() для объекта Circle вызовет Circle::Show() и Circle::Hide()",
+        "Чтобы явно вызвать базовую реализацию Show() внутри Circle::Show(), используют Point::Show()",
+        "Circle::Show() наследует спецификатор доступа Point::Show()"
+      ],
+      "answer": "Верные ответы: <b>1, 2 и 4</b>. Методы Circle видят защищённое поле своей базовой части и могут вызывать другие методы Circle. В Point::MoveTo() вызовы невиртуальных Show() и Hide() связываются с Point. Уровень доступа одноимённого метода в Circle задаётся в самом Circle."
+    },
+    {
+      "topic": "Тема 2 · Уровень 2",
+      "title": "В каком виде cout напечатает координату после вызова setX(7.0)?",
+      "code": "#include <iostream>\nusing namespace std;\n\nclass Vector3D {\n    double vec[3];\npublic:\n    void setX(double newX) { vec[0] = newX; }\n    double getX() const { return vec[0]; }\n};\n\nint main() {\n    Vector3D a;\n    a.setX(7.0);\n    cout << a.getX();\n    return 0;\n}",
+      "options": [
+        "7.0",
+        "7",
+        "Ошибка компиляции",
+        "0"
+      ],
+      "answer": "Ответ: <b>7</b>. В поле хранится double со значением 7.0, но при обычном форматировании cout не печатает десятичную точку и ненужные нули."
+    },
+    {
+      "topic": "Тема 4 · Уровень 3",
+      "title": "Что выведет c.MoveTo(30, 40), если методы Hide() и Show() невиртуальные?",
+      "code": "#include <iostream>\nusing namespace std;\n\nclass Point {\nprotected:\n    int X, Y;\n    bool Visible;\npublic:\n    Point(int x = 0, int y = 0) : X(x), Y(y), Visible(false) {}\n    void Show() { Visible = true; cout << \"Point(\" << X << \",\" << Y << \") \"; }\n    void Hide() { Visible = false; cout << \"hidePoint \"; }\n    void MoveTo(int nx, int ny) { Hide(); X = nx; Y = ny; Show(); }\n};\n\nclass Circle : public Point {\n    int Radius;\npublic:\n    Circle(int x, int y, int r) : Point(x, y), Radius(r) {}\n    void Show() {\n        Visible = true;\n        cout << \"Circle(\" << X << \",\" << Y << \",\" << Radius << \") \";\n    }\n    void Hide() { Visible = false; cout << \"hideCircle \"; }\n};\n\nint main() {\n    Circle c(10, 20, 5);\n    c.MoveTo(30, 40);\n    return 0;\n}",
+      "options": [
+        "hidePoint Point(30,40)",
+        "hideCircle Circle(30,40,5)",
+        "hidePoint Circle(30,40,5)",
+        "hideCircle Point(30,40)"
+      ],
+      "answer": "Ответ: <b>hidePoint Point(30,40)</b>. Circle использует унаследованный Point::MoveTo(). Внутри него вызовы невиртуальных методов выбираются по классу Point: сначала Point::Hide(), затем после изменения координат — Point::Show()."
+    },
+    {
+      "topic": "Тема 2 · Уровень 1",
+      "title": "Какие утверждения о сокрытии данных верны? Выберите все подходящие.",
+      "code": "",
+      "options": [
+        "Сокрытие свойств позволяет изменять реализацию, не затрагивая программы, использующие класс",
+        "Для работы с классом достаточно знать его открытый интерфейс",
+        "Закрытые члены недоступны методам самого класса",
+        "Открытые методы образуют интерфейс класса"
+      ],
+      "answer": "Верные ответы: <b>1, 2 и 4</b>. Клиентский код опирается на открытый интерфейс. Пока его контракт сохраняется, внутреннюю реализацию можно менять. Методы самого класса имеют доступ к его закрытым членам."
+    },
+    {
+      "topic": "Тема 6 · Уровень 3",
+      "title": "Что требуется, чтобы объявление friend void X::f(Y &y); внутри класса Y было корректным? Выберите все подходящие.",
+      "code": "",
+      "options": [
+        "Став другом Y, метод f сохраняет неявный параметр this",
+        "Метод f должен быть объявлен в классе X",
+        "Объявление нужно поместить только в раздел public класса Y",
+        "Метод f должен быть статическим",
+        "Класс X должен быть определён раньше, чтобы компилятор знал метод f"
+      ],
+      "answer": "Верные требования: <b>2 и 5</b>. Компилятор должен уже знать определение X и объявление нужного метода f. Для объявления f в X достаточно предварительно объявить Y, поскольку параметр имеет тип Y&amp;. Секция доступа объявления friend не важна. Дружба не меняет наличие this: он есть у нестатического метода и отсутствует у статического."
+    },
+    {
+      "topic": "Тема 8 · Уровень 3",
+      "title": "Метод add класса Complex создаёт новый объект, а не изменяет текущий. Что выведет программа?",
+      "code": "#include <iostream>\nusing namespace std;\n\nclass Complex {\n    int re, im;\npublic:\n    Complex(int r, int i) : re(r), im(i) {}\n    Complex add(const Complex& o) const {\n        return Complex(re + o.re, im + o.im);\n    }\n    void print() const { cout << re << \"+\" << im << \"i\"; }\n};\n\nint main() {\n    Complex a(2, 3), b(4, -1);\n    Complex c = a.add(b);\n    c.print();\n    cout << \" \";\n    a.print();\n    return 0;\n}",
+      "options": [
+        "6+4i 2+3i",
+        "6+2i 6+2i",
+        "6+2i 2+3i",
+        "2+3i 6+2i"
+      ],
+      "answer": "Ответ: <b>6+2i 2+3i</b>. В новый объект c попадают суммы 2 + 4 и 3 + (−1). Вызов add() не изменяет a, поэтому вторым выводится 2+3i."
+    },
+    {
+      "topic": "Тема 4 · Уровень 2",
+      "title": "Что можно сделать через указатель Parent* p = &child? Выберите все подходящие.",
+      "code": "class Parent {\nprotected:\n    int m_value;\npublic:\n    Parent(int value) : m_value(value) {}\n    const char* getName() { return \"Parent\"; }\n    int getValue() { return m_value; }\n};\n\nclass Child : public Parent {\npublic:\n    Child(int value) : Parent(value) {}\n    const char* getName() { return \"Child\"; }\n    int getValueDoubled() { return m_value * 2; }\n};\n\nint main() {\n    Child child(7);\n    Child other(9);\n    Parent* p = &child;\n    p = &other;\n    return 0;\n}",
+      "options": [
+        "Вызвать p->getValueDoubled()",
+        "Вызвать p->getName()",
+        "Обратиться к p->m_value",
+        "Присвоить p адрес другого объекта Child"
+      ],
+      "answer": "Верные ответы: <b>2 и 4</b>. Через Parent* доступен открытый Parent::getName(), а при открытом наследовании адрес другого Child можно присвоить p. Метод getValueDoubled() объявлен только в Child, а поле m_value защищено."
+    },
+    {
+      "topic": "Тема 5 · Уровень 2",
+      "title": "Что выведет программа при вызове Show() через указатель и напрямую через объект?",
+      "code": "#include <iostream>\nusing namespace std;\n\nclass Point {\npublic:\n    void Show() const { cout << \"Point\" << endl; }\n};\n\nclass Circle : public Point {\npublic:\n    void Show() const { cout << \"Circle\" << endl; }\n};\n\nint main() {\n    Circle c;\n    Point* p = &c;\n    p->Show();\n    c.Show();\n    return 0;\n}",
+      "options": [
+        "Circle Point",
+        "Circle Circle",
+        "Point Point",
+        "Point Circle"
+      ],
+      "answer": "Ответ: <b>Point Circle</b>, каждое слово на отдельной строке. Show() невиртуален: вызов через Point* выбирает Point::Show(), а прямой вызов у c — Circle::Show()."
+    },
+    {
+      "topic": "Тема 2 · Уровень 2",
+      "title": "Почему этот конструктор Values не скомпилируется?",
+      "code": "class Values {\n    const int value;\npublic:\n    Values() {\n        value = 3;\n    }\n};",
+      "options": [],
+      "answer": "Ответ: <b>константное поле value не инициализировано, а присваивание ему запрещено</b>. Тело конструктора выполняется после инициализации полей. Здесь можно написать Values() : value(3) {}."
+    },
+    {
+      "topic": "Тема 5 · Уровень 3",
+      "title": "Вставьте обозначение параметра, чтобы функция принимала фигуру по ссылке и не срезала производный объект.",
+      "code": "#include <iostream>\nusing namespace std;\n\nclass Figure {\npublic:\n    virtual void draw() const { cout << \"Figure \"; }\n    virtual ~Figure() {}\n};\n\nclass Square : public Figure {\npublic:\n    void draw() const { cout << \"Square \"; }\n};\n\nvoid show(const Figure___ f) {\n    f.draw();\n}\n\nint main() {\n    Square s;\n    show(s);\n    return 0;\n}",
+      "options": [
+        "Вставка кода"
+      ],
+      "answer": "Ответ: <b>&amp;</b>. Получится const Figure&amp; f. Ссылка не создаёт копию базовой части, поэтому виртуальный вызов выбирает Square::draw()."
+    },
+    {
+      "topic": "Тема 7 · Уровень 3",
+      "title": "Какие утверждения о шаблоне Vector<X, n> верны? Выберите все подходящие.",
+      "code": "template <class X, int n>\nclass Vector {\n    X *coord;\n    int current;\npublic:\n    Vector() { coord = new X[n]; current = 0; }\n    ~Vector() { delete[] coord; }\n    void newCoord(X x) { coord[current++] = x; }\n};",
+      "options": [
+        "Размер, переданный в конструктор, тоже делает размер частью типа",
+        "Значение n можно применять в методах, например при выделении памяти new X[n]",
+        "n должно быть известно на этапе компиляции",
+        "Vector<int, 20> и Vector<int, 30> — один и тот же тип, различается только размер массива",
+        "Vector<int, 20> и Vector<int, 30> — разные типы"
+      ],
+      "answer": "Верные ответы: <b>2, 3 и 5</b>. n — нетиповой параметр шаблона, поэтому его значение известно при компиляции, доступно в методах и входит в тип специализации. Обычный аргумент конструктора частью типа не становится."
+    },
+    {
+      "topic": "Тема 4 · Уровень 2",
+      "title": "В массиве указателей на базовый класс хранятся адреса объектов базового и производного классов. Что выведет программа?",
+      "code": "#include <iostream>\nusing namespace std;\n\nclass Point {\nprotected:\n    int X, Y;\npublic:\n    Point(int x = 0, int y = 0) { X = x; Y = y; }\n    int GetX() { return X; }\n    int GetY() { return Y; }\n    void MoveTo(int nx, int ny) { X = nx; Y = ny; }\n};\n\nclass Circle : public Point {\n    int Radius;\npublic:\n    Circle(int x, int y, int r) : Point(x, y) { Radius = r; }\n    int GetR() { return Radius; }\n};\n\nint main() {\n    Point p(1, 2);\n    Circle c(3, 4, 5);\n    Point* arr[2];\n    arr[0] = &p;\n    arr[1] = &c;\n    for (int i = 0; i < 2; ++i) {\n        arr[i]->MoveTo(arr[i]->GetX() + 10, arr[i]->GetY() + 10);\n    }\n    cout << p.GetX() << \" \" << p.GetY() << \" / \";\n    cout << c.GetX() << \" \" << c.GetY() << \" / \" << c.GetR();\n    return 0;\n}",
+      "options": [],
+      "answer": "Ответ: <b>11 12 / 13 14 / 5</b>. Цикл изменяет координаты обоих исходных объектов через указатели. В Circle метод MoveTo() затрагивает базовую часть, поэтому радиус остаётся равным 5."
+    },
+    {
+      "topic": "Тема 3 · Уровень 2",
+      "title": "Вставьте имя оператора, чтобы к элементу массива можно было обращаться по индексу квадратными скобками.",
+      "code": "#include <iostream>\nusing namespace std;\n\nclass Array {\n    int data[4];\npublic:\n    Array() { for (int i = 0; i < 4; ++i) data[i] = i; }\n    int& ___(int i) { return data[i]; }\n};\n\nint main() {\n    Array a;\n    a[2] = 10;\n    cout << a[2];\n    return 0;\n}",
+      "options": [
+        "Вставка кода"
+      ],
+      "answer": "Ответ: <b>operator[]</b>. Оператор возвращает ссылку на элемент массива, поэтому a[2] = 10 меняет сам элемент. Следующее обращение к a[2] даёт 10."
+    },
+    {
+      "topic": "Тема 2 · Уровень 2",
+      "title": "Что выведет программа с динамическим массивом в конструкторе? Укажите три числа через пробел.",
+      "code": "#include <iostream>\nusing namespace std;\n\nclass Array {\n    int *data;\n    int n;\npublic:\n    Array(int size) : data(0), n(size) { data = new int[n]; }\n    ~Array() { delete[] data; }\n    void set(int i, int v) { data[i] = v; }\n    int get(int i) const { return data[i]; }\n    int size() const { return n; }\n};\n\nint main() {\n    Array a(4);\n    for (int i = 0; i < a.size(); ++i)\n        a.set(i, (i + 1) * (i + 1));\n    cout << a.get(0) << \" \" << a.get(3) << \" \" << a.size();\n    return 0;\n}",
+      "options": [],
+      "answer": "Ответ: <b>1 16 4</b>. После цикла массив содержит 1, 4, 9 и 16. Выводятся элементы с индексами 0 и 3, а затем размер массива."
     }
   ],
   "2025": [
