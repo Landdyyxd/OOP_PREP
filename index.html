@@ -5,47 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark light">
 <title>ООП C++ - подготовка к экзамену</title>
+<link rel="icon" type="image/svg+xml" href="assets/oop-icon.svg">
 <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
-<div class="login-screen" id="loginScreen">
- <form class="login-card" id="loginForm">
-  <div class="login-mark">C++</div><div class="eyebrow">экзаменационный тренажёр</div>
-  <h2>Вход в систему</h2><p>Войди, чтобы открыть базу вопросов.</p>
-  <div class="field"><label for="loginName">Логин</label><input id="loginName" autocomplete="username" required placeholder="Введите логин"></div>
-  <div class="field"><label for="loginPassword">Пароль</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Введите пароль"></div>
-  <div class="login-error" id="loginError" role="alert"></div>
-  <button class="primary" type="submit">Войти</button>
- </form>
-</div>
-<div class="shell hidden" id="appShell">
+<div class="shell">
 <header>
- <div class="brand"><div class="logo">C++</div><div><div class="eyebrow">экзаменационный тренажёр</div><h1>ООП C++ · подготовка</h1></div></div>
- <div class="header-actions"><span class="user-chip" id="userChip"></span><button class="ghost" id="themeBtn" type="button">☀️ Светлая тема</button><button class="ghost logout" id="logoutBtn" type="button">Выйти</button></div>
+ <div class="brand"><img class="logo" src="assets/oop-icon.svg" width="46" height="46" alt=""><div><div class="eyebrow">экзаменационный тренажёр</div><h1>ООП C++ · подготовка</h1></div></div>
+ <div class="header-actions"><button class="ghost" id="themeBtn" type="button">☀️ Светлая тема</button></div>
 </header>
 <section class="hero">
  <div class="eyebrow">Твоя база вопросов</div>
  <h2>Разберись в C++<br>до автоматизма.</h2>
  <p>Вопросы по наследованию, виртуальным функциям, friend, static, шаблонам и перегрузке операторов. Сначала подумай - потом открывай разбор. В разделе «ИИ» - дополнительные авторские тренировочные вопросы по тем же темам.</p>
- <div class="stats"><div class="stat"><strong id="totalStat">241</strong><span>вопросов в базе</span></div><div class="stat"><strong>8</strong><span>тематических блоков</span></div><div class="stat"><strong>2026</strong><span>основной вариант</span></div></div>
+ <div class="stats"><div class="stat"><strong id="totalStat">—</strong><span>вопросов в базе</span></div><div class="stat"><strong>8</strong><span>тематических блоков</span></div><div class="stat"><strong>2026</strong><span>основной вариант</span></div></div>
 </section>
-<section class="admin-tools hidden" id="adminPanel">
- <h3>Панель администратора</h3><p>Добавление заданий в текущую базу. Можно прикрепить фотографию условия.</p>
- <form id="addQuestionForm">
-  <div class="admin-grid">
-   <div class="field"><label for="newTopic">Тема / раздел</label><input id="newTopic" required placeholder="Например: Тема 2 · Уровень 1"></div>
-   <div class="field"><label for="newYear">Добавить в раздел</label><select id="newYear"><option value="2026">2026</option><option value="2025">2025</option><option value="ai">Вопросы из ИИ</option></select></div>
-   <div class="field wide"><label for="newTitle">Текст задания</label><textarea id="newTitle" required placeholder="Введите условие задания"></textarea></div>
-   <div class="field wide"><label for="newCode">Код C++ (необязательно)</label><textarea id="newCode" placeholder="Вставьте код программы"></textarea></div>
-   <div class="field wide"><label for="newOptions">Варианты ответов (каждый с новой строки)</label><textarea id="newOptions" placeholder="Вариант 1&#10;Вариант 2"></textarea></div>
-   <div class="field wide"><label for="newAnswer">Правильный ответ и объяснение</label><textarea id="newAnswer" required placeholder="Напишите правильный ответ и разбор"></textarea></div>
-   <div class="field wide"><label for="newPhoto">Фотография задания (необязательно)</label><input id="newPhoto" type="file" accept="image/*"></div>
-  </div>
-  <div class="admin-actions"><button class="primary" type="submit">＋ Добавить задание</button><span class="admin-note" id="adminStatus">Добавленные задания сохраняются в этом браузере на этом устройстве.</span></div>
- </form>
+<section class="prep-resources" aria-label="Учебные материалы и история тестов">
+ <article class="prep-card textbook-card">
+  <h3>Учебник по ООП</h3>
+  <p>9 лекций по C++: от классов и наследования до виртуальных методов и шаблонов.</p>
+  <a class="textbook-link" href="https://toshandr.github.io/konspekt-ru/oop/" target="_blank" rel="noopener" aria-label="Открыть оглавление курса по ООП в новой вкладке">Открыть оглавление <span aria-hidden="true">↗</span></a>
+ </article>
+ <article class="prep-card">
+  <h3>История тестов</h3>
+  <p>Вопросы и баллы за завершённые попытки.</p>
+  <button class="history-toggle" id="historyToggle" type="button" aria-expanded="false" aria-controls="historyPanel"><span id="historyToggleLabel">Показать попытки</span><span id="historyCount"></span></button>
+ </article>
 </section>
 
-<button class="exam-badge" id="examStartBtn" type="button">🎓 Пробный экзамен · 16 вопросов · 30 минут</button>
+<section class="prep-card history-panel hidden" id="historyPanel" aria-labelledby="historyTitle">
+ <h3 id="historyTitle">Завершённые тесты</h3>
+ <p class="history-note" id="historyNote">История сохраняется при обновлении страницы до закрытия вкладки.</p>
+ <p id="historyEmpty">Здесь появятся результаты после завершения пробного экзамена.</p>
+ <ul class="history-list hidden" id="historyList"></ul>
+</section>
+
+<button class="exam-badge" id="examStartBtn" type="button" disabled><span>🎓 Пробный экзамен · 16 вопросов · 30 минут</span><span class="exam-badge-note" id="examPassNote"></span></button>
 <section class="admin-tools hidden" id="examPanel">
  <div class="exam-header"><div><div class="eyebrow">тренировка</div><h3>Пробный экзамен</h3></div><div class="exam-timer" id="examTimer">30:00</div></div>
  <p class="admin-note" id="examProgress">Выбери один вариант в каждом вопросе.</p>
@@ -55,11 +50,11 @@
 </section>
 
 <div class="toolbar">
- <div class="search-wrap"><span>⌕</span><input id="search" class="search" type="search" placeholder="Поиск по вопросу, коду или теме..."></div>
- <div class="tabs" role="tablist"><button class="tab active" data-year="2026">2026</button><button class="tab" data-year="2025">2025</button><button class="tab" data-year="ai">ИИ</button></div>
+ <div class="search-wrap"><span>⌕</span><input id="search" class="search" type="search" placeholder="Поиск по вопросу, коду или теме..." disabled></div>
+ <div class="tabs" role="tablist"><button class="tab active" data-year="2026" disabled>2026</button><button class="tab" data-year="2025" disabled>2025</button><button class="tab" data-year="ai" disabled>ИИ</button></div>
 </div>
-<div class="filters"><span id="countLabel">Показаны все вопросы</span><select id="topicFilter" aria-label="Фильтр по теме"><option value="">Все темы</option></select></div>
-<main id="questions" class="list" aria-live="polite"></main>
+<div class="filters"><span id="countLabel"></span><select id="topicFilter" aria-label="Фильтр по теме" disabled><option value="">Все темы</option></select></div>
+<main id="questions" class="list" aria-live="polite"><div class="empty" id="catalogStatus">Загружаем вопросы…</div></main>
 <div class="footer">ООП C++ · Личная база для подготовки · Ответы можно раскрывать и скрывать</div>
 </div>
 <script src="scripts/app.js"></script>

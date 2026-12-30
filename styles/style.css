@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --bg: #090d18;
   --surface: #111827;
   --surface2: #172235;
@@ -12,6 +13,7 @@
 }
 
 [data-theme=light] {
+  color-scheme: light;
   --bg: #f3f5fb;
   --surface: #fff;
   --surface2: #f0f2fb;
@@ -67,14 +69,9 @@ header {
 }
 
 .logo {
-  width: 46px;
-  height: 46px;
-  border-radius: 15px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg,var(--accent),#4f9bff);
-  font-weight: 900;
-  color: white;
+  display: block;
+  flex-shrink: 0;
+  border-radius: 33%;
   box-shadow: 0 8px 25px #6759dc55;
 }
 
@@ -176,6 +173,129 @@ header {
 .stat span {
   font-size: 12px;
   color: var(--muted);
+}
+
+.prep-resources {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.prep-card {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.prep-card h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+
+.prep-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.prep-resources > .prep-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.prep-resources > .prep-card > p {
+  margin-bottom: 12px;
+}
+
+.history-panel {
+  margin-bottom: 16px;
+}
+
+.history-panel .history-note {
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.textbook-card {
+  border-color: color-mix(in srgb,var(--accent) 55%,var(--line));
+  background: linear-gradient(120deg,#6759dc22,transparent 85%),var(--surface);
+}
+
+.textbook-link,
+.history-toggle {
+  margin-top: auto;
+  padding: 7px 12px;
+  border: 1px solid color-mix(in srgb,var(--accent) 70%,var(--line));
+  border-radius: 10px;
+  background: color-mix(in srgb,var(--accent) 13%,var(--surface));
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.6;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.textbook-link:hover,
+.history-toggle:hover {
+  text-decoration: underline;
+}
+
+.history-attempt summary,
+.custom-tools summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.history-list {
+  max-height: min(390px, 55vh);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) var(--surface2);
+  scrollbar-gutter: stable;
+  list-style: none;
+  margin: 5px 0 0;
+  padding: 0 4px 0 0;
+  font-size: 13px;
+}
+
+.history-attempt {
+  padding: 8px 4px;
+  overflow-wrap: anywhere;
+}
+
+.history-attempt + .history-attempt,
+.history-questions li + li {
+  border-top: 1px solid var(--line);
+}
+
+.history-attempt summary::marker {
+  color: var(--accent);
+}
+
+.history-attempt summary > span {
+  margin-inline-start: 8px;
+}
+
+.history-attempt-meta {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.history-questions {
+  margin: 4px 0 0;
+  padding-inline-start: 24px;
+}
+
+.history-questions li {
+  padding: 6px 0;
+}
+
+.history-questions .code {
+  margin: 4px 0;
 }
 
 .toolbar {
@@ -400,48 +520,6 @@ header {
   color: var(--muted);
 }
 
-.login-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: radial-gradient(ellipse at 15% 10%,#6759dc38,transparent 38%),var(--bg);
-}
-
-.login-card {
-  width: min(420px,100%);
-  padding: 30px;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
-}
-
-.login-mark {
-  width: 54px;
-  height: 54px;
-  border-radius: 17px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg,var(--accent),#4f9bff);
-  color: white;
-  font-weight: 900;
-  font-size: 20px;
-  margin-bottom: 18px;
-}
-
-.login-card h2 {
-  margin: 0 0 6px;
-  font-size: 25px;
-}
-
-.login-card p {
-  color: var(--muted);
-  margin: 0 0 20px;
-}
-
 .field {
   display: grid;
   gap: 6px;
@@ -469,12 +547,6 @@ header {
 .field textarea {
   min-height: 84px;
   resize: vertical;
-}
-
-.login-error {
-  color: var(--danger);
-  font-size: 13px;
-  min-height: 20px;
 }
 
 .primary {
@@ -508,6 +580,16 @@ header {
   font-size: 13px;
 }
 
+.custom-tools.admin-tools {
+  border-color: var(--line);
+  padding: 12px 16px;
+  margin: 0 0 16px;
+}
+
+.custom-tools>p {
+  margin-top: 6px;
+}
+
 .admin-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -534,19 +616,6 @@ header {
   color: var(--muted);
 }
 
-.user-chip {
-  font-size: 12px;
-  color: var(--accent2);
-  font-weight: 800;
-  padding: 7px 10px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-
-.logout {
-  white-space: nowrap;
-}
-
 .question-photo {
   display: block;
   max-width: 100%;
@@ -558,9 +627,12 @@ header {
 }
 
 .exam-badge {
-  display: inline-flex;
+  display: flex;
+  width: 100%;
+  justify-content: center;
   align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 4px 14px;
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 12px 18px;
@@ -570,6 +642,12 @@ header {
   cursor: pointer;
   margin: 4px 0 18px;
   font-size: 15px;
+}
+
+.exam-badge-note {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .exam-badge:hover {
@@ -664,7 +742,6 @@ header {
   }
 
   .logo {
-    flex-shrink: 0;
     width: 40px;
     height: 40px;
   }
@@ -685,6 +762,7 @@ header {
 
   .toolbar,
   .list,
+  .prep-resources,
   .admin-grid,
   .field {
     grid-template-columns: minmax(0, 1fr);
@@ -714,7 +792,8 @@ header {
     padding: 16px;
   }
 
-  .card {
+  .card,
+  .prep-card {
     padding: 15px;
   }
 
@@ -734,12 +813,5 @@ header {
 
   .code {
     font-size: 11.5px;
-  }
-}
-
-@media (max-height: 480px) {
-  .login-screen {
-    align-items: safe center;
-    overflow-y: auto;
   }
 }

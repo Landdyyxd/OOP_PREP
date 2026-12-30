@@ -1,12 +1,11 @@
 const EXAM_QUESTION_COUNT = 16;
 const EXAM_DURATION_SECONDS = 30 * 60;
-const EXAM_PASS_SCORE = 9;
+const EXAM_PASS_POINTS = 51;
 const QUESTION_SECTIONS = ["2026", "2025", "other", "ai"];
 const CUSTOM_QUESTIONS_KEY = "oop_cpp_custom_questions";
-const AUTH_USERS = {
-  OOP: "OOP",
-  admin: "chernishovpidor",
-};
+const TEST_HISTORY_KEY = "oop_cpp_session_history";
+const TEST_HISTORY_LIMIT = 20;
+const testDateFormat = new Intl.DateTimeFormat("ru", { dateStyle: "short", timeStyle: "short" });
 
 const root = document.documentElement;
 const themeButton = document.getElementById("themeBtn");
@@ -22,16 +21,17 @@ const examProgress = document.getElementById("examProgress");
 const examQuestionList = document.getElementById("examQuestions");
 const examResult = document.getElementById("examResult");
 
-const loginScreen = document.getElementById("loginScreen");
-const loginPassword = document.getElementById("loginPassword");
-const loginError = document.getElementById("loginError");
-const appShell = document.getElementById("appShell");
+const historyNote = document.getElementById("historyNote");
+const historyToggle = document.getElementById("historyToggle");
+const historyPanel = document.getElementById("historyPanel");
+const historyList = document.getElementById("historyList");
 const addQuestionForm = document.getElementById("addQuestionForm");
+const addQuestionButton = addQuestionForm?.querySelector('button[type="submit"]');
 const newQuestionYear = document.getElementById("newYear");
 const adminStatus = document.getElementById("adminStatus");
 
 let currentYear = "2026";
-let activeUser = null;
+let testHistory = [];
 let examTimerId = null;
 let examSecondsLeft = EXAM_DURATION_SECONDS;
 let examQuestions = [];
@@ -127,8 +127,8 @@ function toggleAnswer(event) {
   if (!button) {
     return;
   }
-  const answer = button.nextElementSibling;
-  const isOpen = answer.classList.toggle("open");
+
+  const isOpen = button.nextElementSibling.classList.toggle("open");
   button.textContent = isOpen ? "Скрыть разбор" : "Показать разбор";
   button.setAttribute("aria-expanded", String(isOpen));
 }
@@ -139,7 +139,97 @@ function toggleTheme() {
   themeButton.textContent = isDark ? "☀️ Светлая тема" : "🌙 Тёмная тема";
 }
 
-// Вход и задания, сохранённые в браузере.
+// Завершённые тесты в текущей вкладке.
+
+function loadTestHistory() {
+  try {
+    const entries = JSON.parse(sessionStorage.getItem(TEST_HISTORY_KEY) || "[]");
+    if (!Array.isArray(entries)) {
+      return;
+    }
+
+    for (const entry of entries) {
+      if (entry?.type !== "exam" || !Number.isInteger(entry.score)) {
+        continue;
+      }
+
+      // Прежние записи содержали только число правильных ответов из 16.
+      const total = entry.total ?? 16;
+      if (!Number.isInteger(total) || total < 1 || entry.score < 0 || entry.score > total) {
+        continue;
+      }
+
+      const hasQuestions = Array.isArray(entry.questions) && entry.questions.length === total &&
+        entry.questions.every((question) => typeof question?.title === "string");
+      testHistory.push({ ...entry, total, questions: hasQuestions ? entry.questions : [] });
+      if (testHistory.length === TEST_HISTORY_LIMIT) {
+        break;
+      }
+    }
+  } catch {
+    historyNote.textContent = "Хранилище браузера недоступно. Новые результаты видны до обновления страницы.";
+  }
+}
+
+function renderTestHistory() {
+  const hasAttempts = testHistory.length > 0;
+  document.getElementById("historyEmpty").classList.toggle("hidden", hasAttempts);
+  historyList.classList.toggle("hidden", !hasAttempts);
+  document.getElementById("historyCount").textContent = ` · ${testHistory.length}`;
+  historyList.innerHTML = testHistory.map(renderTestAttempt).join("");
+}
+
+function toggleTestHistory() {
+  const isOpen = !historyPanel.classList.toggle("hidden");
+  historyToggle.setAttribute("aria-expanded", String(isOpen));
+  document.getElementById("historyToggleLabel").textContent = isOpen ? "Свернуть историю" : "Показать попытки";
+}
+
+function renderTestAttempt(attempt) {
+  const points = examPoints(attempt.score, attempt.total);
+  const passed = points >= EXAM_PASS_POINTS;
+  const completedAt = Date.parse(attempt.completedAt);
+  const date = Number.isFinite(completedAt) ? ` · ${testDateFormat.format(completedAt)}` : "";
+  const questions = attempt.questions.length
+    ? `<ol class="history-questions">${attempt.questions.map(renderHistoryQuestion).join("")}</ol>`
+    : '<p>Список вопросов для этой попытки не сохранился.</p>';
+
+  return `<li class="history-attempt"><details>
+    <summary><strong>${points.toLocaleString("ru")} из 100</strong>
+      <span class="${passed ? "exam-correct" : "exam-incorrect"}">${passed ? "Зачёт" : "Незачёт"}</span>
+      <span class="history-attempt-meta">${attempt.score} из ${attempt.total} верно${date}</span>
+    </summary>
+    ${questions}
+  </details></li>`;
+}
+
+function renderHistoryQuestion(question) {
+  const code = question.code
+    ? `<details><summary>Код задания</summary><pre class="code"><code>${escapeHtml(question.code)}</code></pre></details>`
+    : "";
+  const selectedAnswer = question.selectedAnswer === null ? "" : `<div>Твой ответ: ${escapeHtml(question.selectedAnswer)}</div>`;
+  const correction = question.isCorrect ? "" : `<div>Правильный ответ: ${escapeHtml(question.correctAnswer)}</div>`;
+  return `<li>
+    <strong>${escapeHtml(question.title)}</strong> · ${renderAnswerStatus(question)}
+    ${selectedAnswer}
+    ${correction}
+    ${code}
+  </li>`;
+}
+
+function saveTestAttempt(attempt) {
+  testHistory.unshift(attempt);
+  testHistory.splice(TEST_HISTORY_LIMIT);
+
+  try {
+    sessionStorage.setItem(TEST_HISTORY_KEY, JSON.stringify(testHistory));
+  } catch {
+    historyNote.textContent = "Не удалось сохранить новые записи для следующей загрузки страницы.";
+  }
+  renderTestHistory();
+}
+
+// Каталог и пользовательские задания, сохранённые в браузере.
 
 async function loadQuestionBank() {
   const response = await fetch("data/questions.json");
@@ -170,7 +260,7 @@ function loadCustomQuestions() {
   }
 
   QUESTION_SECTIONS.forEach((year) => {
-    if (Array.isArray(savedQuestions[year])) {
+    if (Array.isArray(savedQuestions?.[year])) {
       questionBank[year].push(...savedQuestions[year]);
     }
   });
@@ -190,28 +280,6 @@ function saveCustomQuestions() {
   }
 }
 
-function logIn() {
-  const name = document.getElementById("loginName").value;
-  if (AUTH_USERS[name] !== loginPassword.value) {
-    loginError.textContent = "Неверный логин или пароль.";
-    return;
-  }
-
-  activeUser = name;
-  loginScreen.classList.add("hidden");
-  appShell.classList.remove("hidden");
-  document.getElementById("userChip").textContent = name === "admin" ? "ADMIN" : "УЧЕНИК";
-  document.getElementById("adminPanel").classList.toggle("hidden", name !== "admin");
-}
-
-function logOut() {
-  activeUser = null;
-  appShell.classList.add("hidden");
-  loginScreen.classList.remove("hidden");
-  loginPassword.value = "";
-  loginError.textContent = "";
-}
-
 function readPhoto(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -223,7 +291,7 @@ function readPhoto(file) {
 
 async function addQuestion(event) {
   event.preventDefault();
-  if (activeUser !== "admin") {
+  if (addQuestionButton.disabled) {
     return;
   }
 
@@ -238,7 +306,15 @@ async function addQuestion(event) {
       adminStatus.textContent = "Фото слишком большое. Максимум 1,5 МБ.";
       return;
     }
-    image = await readPhoto(file);
+    addQuestionButton.disabled = true;
+    try {
+      image = await readPhoto(file);
+    } catch {
+      adminStatus.textContent = "Не удалось прочитать фотографию.";
+      return;
+    } finally {
+      addQuestionButton.disabled = false;
+    }
   }
 
   const year = newQuestionYear.value;
@@ -355,37 +431,54 @@ function updateExamTimer() {
   examTimer.classList.toggle("danger", examSecondsLeft <= 60);
 }
 
-function renderExamResult(question, index) {
-  const selectedOption = examAnswers[index];
-  const isCorrect = selectedOption === question.correctIndex;
-  const statusClass = isCorrect ? "exam-correct" : "exam-incorrect";
-  let status = "Нет ответа";
-  if (selectedOption !== null) {
-    status = isCorrect ? "Верно" : "Неверно";
+function examPoints(score, total) {
+  return Number((100 * score / total).toFixed(2));
+}
+
+function renderAnswerStatus(question) {
+  if (question.isCorrect) {
+    return '<span class="exam-correct">Верно</span>';
   }
-  const correctOption = escapeHtml(question.options[question.correctIndex]);
-  return `<div class="exam-result-item"><b>${index + 1}. ${escapeHtml(question.title)}</b><br><span class="${statusClass}">${status}</span><br>Правильный ответ: <b>${correctOption}</b><br><span>${question.answer}</span></div>`;
+  const status = question.selectedAnswer === null ? "Нет ответа" : "Неверно";
+  return `<span class="exam-incorrect">${status}</span>`;
+}
+
+function renderExamResult(question, index) {
+  return `<div class="exam-result-item"><b>${index + 1}. ${escapeHtml(question.title)}</b><br>${renderAnswerStatus(question)}<br>Правильный ответ: <b>${escapeHtml(question.correctAnswer)}</b><br><span>${examQuestions[index].answer}</span></div>`;
 }
 
 function finishExam() {
-  if (!examQuestions.length) {
+  if (!examQuestions.length || examSubmitButton.disabled) {
     return;
   }
   clearInterval(examTimerId);
   examTimerId = null;
+  examSubmitButton.disabled = true;
+  examQuestionList.querySelectorAll("input[type=radio]").forEach((input) => {
+    input.disabled = true;
+  });
 
-  const score = examQuestions.filter((question, index) =>
-    examAnswers[index] === question.correctIndex
-  ).length;
-  const percentage = Math.round(score / examQuestions.length * 100);
-  const heading = score >= EXAM_PASS_SCORE ? "Экзамен сдан" : "Экзамен не сдан";
+  const questions = examQuestions.map((question, index) => {
+    const selectedOption = examAnswers[index];
+    return {
+      title: question.title,
+      code: question.code,
+      selectedAnswer: selectedOption === null ? null : question.options[selectedOption],
+      correctAnswer: question.options[question.correctIndex],
+      isCorrect: selectedOption === question.correctIndex,
+    };
+  });
+  const total = questions.length;
+  const score = questions.filter((question) => question.isCorrect).length;
+  const points = examPoints(score, total);
+  const heading = points >= EXAM_PASS_POINTS ? "Зачёт" : "Незачёт";
 
   examResult.classList.add("open");
   examResult.innerHTML = `<h3>${heading}</h3>
-    <p>Результат: <b>${score} из ${examQuestions.length}</b> (${percentage}%). Для сдачи нужно ${EXAM_PASS_SCORE} правильных ответов.</p>
-    ${examQuestions.map(renderExamResult).join("")}
+    <p>Результат: <b>${points.toLocaleString("ru")} из 100</b> (${score} из ${total} верно). Порог зачёта: ${EXAM_PASS_POINTS} из 100.</p>
+    ${questions.map(renderExamResult).join("")}
     <button class="primary" id="examBackBtn" type="button">Вернуться к вопросам</button>`;
-  examSubmitButton.disabled = true;
+  saveTestAttempt({ type: "exam", completedAt: new Date().toISOString(), score, total, questions });
   document.getElementById("examBackBtn").addEventListener("click", closeExam);
   examResult.scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -402,36 +495,32 @@ function closeExam() {
   examStartButton.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
-function initialize() {
-  const questionsReady = loadQuestionBank()
-    .then(() => {
-      loadCustomQuestions();
-      refreshTopics();
-      renderQuestions();
-      return true;
-    })
-    .catch((error) => {
-      console.error(error);
-      loginError.textContent = location.protocol === "file:"
-        ? "Открой сайт по ссылке или через локальный сервер, чтобы загрузить вопросы."
-        : "Не удалось загрузить базу вопросов. Обнови страницу и попробуй снова.";
-      return false;
-    });
+async function initialize() {
+  themeButton.addEventListener("click", toggleTheme);
+  historyToggle.addEventListener("click", toggleTestHistory);
+  document.getElementById("examPassNote").textContent = `Порог зачёта: ${EXAM_PASS_POINTS} из 100`;
+  loadTestHistory();
+  renderTestHistory();
+
+  try {
+    await loadQuestionBank();
+  } catch (error) {
+    console.error(error);
+    document.getElementById("catalogStatus").textContent = location.protocol === "file:"
+      ? "Открой сайт по ссылке или через локальный сервер, чтобы загрузить вопросы."
+      : "Не удалось загрузить базу вопросов. Обнови страницу и попробуй снова.";
+    return;
+  }
+
+  loadCustomQuestions();
+  refreshTopics();
+  renderQuestions();
 
   examStartButton.addEventListener("click", startExam);
   examSubmitButton.addEventListener("click", finishExam);
   document.getElementById("examQuitBtn").addEventListener("click", closeExam);
-
-  document.getElementById("loginForm").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (await questionsReady) {
-      logIn();
-    }
-  });
-  document.getElementById("logoutBtn").addEventListener("click", logOut);
-  addQuestionForm.addEventListener("submit", addQuestion);
-
   document.querySelectorAll(".tab").forEach((tab) => {
+    tab.disabled = false;
     tab.addEventListener("click", () => {
       selectSection(tab.dataset.year);
       topicFilter.value = "";
@@ -442,7 +531,14 @@ function initialize() {
   searchInput.addEventListener("input", renderQuestions);
   topicFilter.addEventListener("change", renderQuestions);
   questionList.addEventListener("click", toggleAnswer);
-  themeButton.addEventListener("click", toggleTheme);
+
+  if (addQuestionButton) {
+    addQuestionForm.addEventListener("submit", addQuestion);
+    addQuestionButton.disabled = false;
+  }
+  examStartButton.disabled = false;
+  searchInput.disabled = false;
+  topicFilter.disabled = false;
 }
 
 initialize();
